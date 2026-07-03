@@ -21,6 +21,6 @@
     ensureDefaultPrinter = "CanonTS5000";
   };
   environment.systemPackages = with pkgs; [
-    gtklp
+    system-config-printer
   ];
 }

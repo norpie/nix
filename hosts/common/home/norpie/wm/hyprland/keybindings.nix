@@ -32,7 +32,7 @@
       "$mod, C, exec, $browser"
       "$mod, S, exec, $terminalraw -e tmux new-session -A -s ncspot ncspot"
       "$mod, W, exec, wallpaper --gui"
-      "$mod, P, exec, gtklp"
+      "$mod, P, exec, system-config-printer"
       "$mod, M, exec, rofi-mount"
       "$mod, U, exec, rofi-unmount"
 
