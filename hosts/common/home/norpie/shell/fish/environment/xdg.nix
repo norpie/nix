@@ -18,7 +18,6 @@
     GOBIN = "$HOME/.local/share/go/bin";
     GOMODCACHE = "$HOME/.cache/go/mod";
     GRADLE_USER_HOME = "$HOME/.local/share/gradle";
-    VIMINIT = "source $HOME/.config/nvim/init.lua";
     VIMDOTDIR = "source $HOME/.config/nvim";
     VIMDIR = "$HOME/.config/nvim";
     TEXMFVAR = "$HOME/.cache/texlive/texmf-var";

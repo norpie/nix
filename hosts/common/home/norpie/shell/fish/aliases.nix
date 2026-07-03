@@ -142,7 +142,6 @@
       # Vim -> nvim
       if command -v nvim > /dev/null 2>&1
           alias vim nvim
-          set -gx VIMINIT "source $XDG_CONFIG_HOME/nvim/init.lua"
       end
     '';
   };
