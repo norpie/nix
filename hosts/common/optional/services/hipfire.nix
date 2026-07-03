@@ -5,6 +5,6 @@
     #   gpuTargets = [ "gfx1100" ];
     # };
     environment.systemPackages = with pkgs; [
-        hipfire
+        # hipfire
     ];
 }
