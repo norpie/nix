@@ -19,6 +19,7 @@
     # inputs.neovim-nightly-overlay.packages.${pkgs.system}.default
     neovim
     tree-sitter
+    opencode
 
     # Flex
     fastfetch
