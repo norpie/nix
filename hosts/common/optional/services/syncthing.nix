@@ -25,9 +25,6 @@
           "luna" = {
             id = "PXKRPZD-5HNWIOA-KSZBSNB-76VPFN3-5JGGYWH-K7TDF2S-K4QDEPM-Z6DHIAL";
           };
-          "wsl" = {
-            id = "BLI7CJL-DNP5WJ7-YX3J567-HUDLNAG-CKWMNCD-XZGEPQC-CSV6C5K-BUZ3TAV";
-          };
           "phone" = {
             id = "J4T3U4E-FNYLHMW-2VON4EX-JGPET43-D2EIPWW-QI3ZMOD-IMCE3E6-SJMU6A6";
           };

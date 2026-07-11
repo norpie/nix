@@ -14,7 +14,7 @@
           "notes" = {
             id = "dcee5-k9bqk";
             path = "/home/norpie/notes";
-            devices = ["venus" "mars" "luna" "phone" "wsl"];
+            devices = ["venus" "mars" "luna" "phone"];
           };
           "repos" = {
             id = "sfnmm-fqmsg";
@@ -40,7 +40,7 @@
           "work" = {
             id = "za4mr-vatzw";
             path = "/home/norpie/work";
-            devices = ["wsl" "mars"];
+            devices = ["mars"];
           };
         };
       };
