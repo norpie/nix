@@ -3,10 +3,8 @@
     networkmanager.enable = true;
     firewall.enable = false;
     hosts = {
-      "10.147.17.59" = ["cepheus.vpn"];
-      "10.147.17.202" = ["jupiter.vpn"];
-      "10.147.17.250" = ["mars.vpn"];
-      "10.147.17.196" = ["venus.vpn"];
+      "100.125.116.5" = ["jupiter.vpn"];
+      "100.83.62.23" = ["mars.vpn"];
       "0.0.0.0" = ["apresolve.spotify.com" "paradise-s1.battleye.com" "test-s1.battleye.com" "paradiseenhanced-s1.battleye.com"];
       "::0" = ["apresolve.spotify.com"];
     };
