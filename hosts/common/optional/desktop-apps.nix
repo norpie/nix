@@ -42,20 +42,12 @@ in {
     wireshark
 
     obsidian
-    drawio
     bruno
 
     cura-appimage
 
-    # latest normal vscode
-    # vscode-insiders
-
     # db
     dbeaver-bin
-    surrealist
-    mariadb
-
-    teams-for-linux # TODO: Re-enable when it's fixed
 
     # discord + betterdiscordctl
     # `nix run nixpkgs#betterdiscordctl install` in nix form
@@ -79,8 +71,10 @@ in {
     plex-desktop
 
     gimp
+    drawio
+    inkscape
 
-    onlyoffice-desktopeditors   
+    onlyoffice-desktopeditors
   ];
 
   programs = {
