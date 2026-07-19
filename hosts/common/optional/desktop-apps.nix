@@ -73,6 +73,7 @@ in {
     gimp
     drawio
     inkscape
+    fontforge-gtk
 
     onlyoffice-desktopeditors
   ];
