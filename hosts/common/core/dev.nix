@@ -76,7 +76,10 @@
     delta
     gh
     gh-dash
-    # opencode 
+
+    # agents
+    opencode
+    claude-code
 
     wakatime-cli
 
