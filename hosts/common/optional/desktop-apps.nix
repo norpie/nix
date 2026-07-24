@@ -29,13 +29,6 @@ in {
 
     google-chrome
 
-    # megasync
-    bitwarden-desktop
-
-    signal-cli
-
-    portfolio
-
     # security/ethical hacking
     maltego
     tor-browser
