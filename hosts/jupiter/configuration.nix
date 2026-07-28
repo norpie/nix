@@ -3,7 +3,7 @@
   inputs,
   pkgs,
   ...
-}: 
+}:
 {
   imports = [
     # Hardware modules
@@ -57,7 +57,7 @@
     (configLib.relativeToRoot "hosts/jupiter/syncthing.nix")
     (configLib.relativeToRoot "hosts/jupiter/auto-update-flake.nix")
     (configLib.relativeToRoot "hosts/jupiter/fan-control.nix")
-    
+
     # Remote building server
     (configLib.relativeToRoot "hosts/common/optional/remote-building-server.nix")
   ];
@@ -69,10 +69,6 @@
   };
 
   networking.hostName = "jupiter";
-
-  services.input-remapper = {
-      enable = true;
-  };
 
   environment.systemPackages = with pkgs; [
     javaPackages.compiler.temurin-bin.jre-25
