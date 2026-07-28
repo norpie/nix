@@ -95,6 +95,9 @@
     kdePackages.koko
     kdePackages.phonon
     kdePackages.phonon-vlc
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-rs
     # libsForQt5.phonon-backend-vlc
     # libsForQt5.phonon-backend-gstreamer
 
