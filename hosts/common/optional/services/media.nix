@@ -85,7 +85,7 @@
       # user = "mediamanager";
       # group = "media";
     };
-    overseerr = {
+    seerr = {
         enable = true;
     };
     tautulli = {
