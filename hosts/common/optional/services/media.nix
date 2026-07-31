@@ -85,9 +85,6 @@
       # user = "mediamanager";
       # group = "media";
     };
-    flaresolverr = {
-        enable = true;
-    };
     overseerr = {
         enable = true;
     };
@@ -99,6 +96,15 @@
         group = "media";
     };
   };
+  virtualisation.oci-containers = {
+    backend = "docker";
+    containers.byparr = {
+      image = "ghcr.io/thephaseless/byparr@sha256:01a46a2865d9a6db5eb8ead04ec0dd33b8fbe233e8565ae70b50d4cc0af4cfb0";
+      ports = ["8191:8191"];
+      extraOptions = ["--shm-size=512m"];
+    };
+  };
+
   systemd.services.prowlarr = {
     serviceConfig = {
       DynamicUser = lib.mkForce false;
