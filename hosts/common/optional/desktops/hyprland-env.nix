@@ -82,7 +82,6 @@
     eog
     phototonic
     nomacs
-    vpv
     viewnior
     emulsion
     pqiv
