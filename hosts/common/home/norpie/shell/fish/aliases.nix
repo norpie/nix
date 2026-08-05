@@ -133,7 +133,7 @@
 
       # EZA (exa fork) with custom options
       if command -v eza > /dev/null 2>&1
-          alias eza "eza --color=always --icons=automatic --git --group-directories-first"
+          alias eza "eza --color=always --icons=auto --git --group-directories-first"
           alias la "eza -l"
           alias l "la -a"
       else
