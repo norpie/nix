@@ -1,108 +1,134 @@
 {...}: {
-  wayland.windowManager.hyprland.settings = {
-    bind = [
-      # Application launchers
-      "$mod, SPACE, exec, rofi -show run"
-      "$mod SHIFT, SPACE, exec, rofi -show run -run-command 'sudo {cmd}'"
+  wayland.windowManager.hyprland.extraLuaFiles."keybindings" = {
+    autoLoad = true;
+    content = ''
+      local hs = require("hyprsplit")
 
-      # Rofi utilities
-      "$mod, A, exec, rofi-appimage"
-      "$mod, G, exec, rofi-steam"
-      "$mod, I, exec, rofi-insert"
-      "$mod, O, exec, rofi-output"
-      "$mod, D, exec, rofi-drag"
+      hs.config({ num_workspaces = 9 })
 
-      # Bluetooth
-      "$mod, B, exec, rofi-bluetooth-connect"
-      "$mod SHIFT, B, exec, rofi-bluetooth-disconnect"
+      local exec = function(command)
+        return hl.dsp.exec_cmd(command)
+      end
 
-      # System
-      "$mod, R, exec, /home/norpie/.local/bin/dictation-launch"
-      "$mod SHIFT, R, exec, rofi-restart"
-      "$mod, F4, exec, rofi-power"
+      -- Application launchers
+      hl.bind("SUPER + SPACE", exec("rofi -show run"))
+      hl.bind("SUPER + SHIFT + SPACE", exec([[rofi -show run -run-command 'sudo {cmd}']]))
 
-      # Terminal
-      "$mod, RETURN, exec, $terminal"
+      -- Rofi utilities
+      hl.bind("SUPER + A", exec("rofi-appimage"))
+      hl.bind("SUPER + G", exec("rofi-steam"))
+      hl.bind("SUPER + I", exec("rofi-insert"))
+      hl.bind("SUPER + O", exec("rofi-output"))
+      hl.bind("SUPER + D", exec("rofi-drag"))
 
-      # Brightness
-      ", XF86MonBrightnessUp, exec, brightness -i 5"
-      ", XF86MonBrightnessDown, exec, brightness -d 5"
+      -- Bluetooth
+      hl.bind("SUPER + B", exec("rofi-bluetooth-connect"))
+      hl.bind("SUPER + SHIFT + B", exec("rofi-bluetooth-disconnect"))
 
-      # Application shortcuts
-      "$mod, C, exec, $browser"
-      "$mod, S, exec, $terminalraw -e tmux new-session -A -s ncspot ncspot"
-      "$mod, W, exec, wallpaper --gui"
-      "$mod, P, exec, system-config-printer"
-      "$mod, M, exec, rofi-mount"
-      "$mod, U, exec, rofi-unmount"
+      -- System
+      hl.bind("SUPER + R", exec("/home/norpie/.local/bin/dictation-launch"))
+      hl.bind("SUPER + SHIFT + R", exec("rofi-restart"))
+      hl.bind("SUPER + F4", exec("rofi-power"))
 
-      # Clipboard management
-      "$mod, V, exec, cliphist list | rofi -dmenu | cliphist decode | wl-copy"
-      "$mod SHIFT, V, exec, cliphist wipe"
-      "$mod SHIFT, S, exec, screenshot"
-      "$mod SHIFT, P, exec, hyprpicker-rofi"
+      -- Terminal
+      hl.bind("SUPER + Return", exec("alacritty -e tmux-session"))
 
-      # Window management
-      "$mod, Q, killactive,"
-      "$mod SHIFT, C, exit,"
-      "$mod, F, exec, toggle-fullscreen"
-      "$mod SHIFT, F, togglefloating,"
+      -- Brightness
+      hl.bind("XF86MonBrightnessUp", exec("brightness -i 5"))
+      hl.bind("XF86MonBrightnessDown", exec("brightness -d 5"))
 
-      # Move focus
-      "$mod, K, movefocus, d"
-      "$mod, L, movefocus, u"
-      "$mod, J, movefocus, l"
-      "$mod, semicolon, movefocus, r"
+      -- Application shortcuts
+      hl.bind("SUPER + C", exec("firefox"))
+      hl.bind("SUPER + S", exec("alacritty -e tmux new-session -A -s ncspot ncspot"))
+      hl.bind("SUPER + W", exec("wallpaper --gui"))
+      hl.bind("SUPER + P", exec("system-config-printer"))
+      hl.bind("SUPER + M", exec("rofi-mount"))
+      hl.bind("SUPER + U", exec("rofi-unmount"))
 
-      # Move window to monitor
-      "$mod SHIFT, J, movewindow, mon:l"
-      "$mod SHIFT, semicolon, movewindow, mon:r"
+      -- Clipboard management
+      hl.bind("SUPER + V", exec("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+      hl.bind("SUPER + SHIFT + V", exec("cliphist wipe"))
+      hl.bind("SUPER + SHIFT + S", exec("screenshot"))
+      hl.bind("SUPER + SHIFT + P", exec("hyprpicker-rofi"))
 
-      # Workspaces
-      "$mod, 1, split:workspace, 1"
-      "$mod, 2, split:workspace, 2"
-      "$mod, 3, split:workspace, 3"
-      "$mod, 4, split:workspace, 4"
-      "$mod, 5, split:workspace, 5"
-      "$mod, 6, split:workspace, 6"
-      "$mod, 7, split:workspace, 7"
-      "$mod, 8, split:workspace, 8"
-      "$mod, 9, split:workspace, 9"
+      -- Window management
+      hl.bind("SUPER + Q", hl.dsp.window.close())
+      hl.bind("SUPER + SHIFT + C", hl.dsp.exit())
+      hl.bind("SUPER + F", exec("toggle-fullscreen"))
+      hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 
-      # Move to workspace
-      "$mod SHIFT, 1, split:movetoworkspacesilent, 1"
-      "$mod SHIFT, 2, split:movetoworkspacesilent, 2"
-      "$mod SHIFT, 3, split:movetoworkspacesilent, 3"
-      "$mod SHIFT, 4, split:movetoworkspacesilent, 4"
-      "$mod SHIFT, 5, split:movetoworkspacesilent, 5"
-      "$mod SHIFT, 6, split:movetoworkspacesilent, 6"
-      "$mod SHIFT, 7, split:movetoworkspacesilent, 7"
-      "$mod SHIFT, 8, split:movetoworkspacesilent, 8"
-      "$mod SHIFT, 9, split:movetoworkspacesilent, 9"
+      -- Move focus (falls back to the adjacent monitor at an edge)
+      hl.bind("SUPER + K", hl.dsp.focus({ direction = "down" }))
+      hl.bind("SUPER + L", hl.dsp.focus({ direction = "up" }))
+      hl.bind("SUPER + J", hl.dsp.focus({ direction = "left" }))
+      hl.bind("SUPER + semicolon", hl.dsp.focus({ direction = "right" }))
 
-      # Additional dwm-like bindings
-      "$mod, TAB, workspace, previous"
-      "$mod SHIFT, P, layoutmsg, swapwithmaster"
+      -- Move window to adjacent monitor
+      hl.bind("SUPER + SHIFT + J", hl.dsp.window.move({ monitor = "l" }))
+      hl.bind("SUPER + SHIFT + semicolon", hl.dsp.window.move({ monitor = "r" }))
 
-      # Scroll through existing workspaces
-      "$mod, mouse_down, workspace, e+1"
-      "$mod, mouse_up, workspace, e-1"
+      -- Workspaces
+      for workspace = 1, 9 do
+        hl.bind("SUPER + " .. workspace, hs.dsp.focus({ workspace = workspace }))
+        hl.bind("SUPER + SHIFT + " .. workspace, hs.dsp.window.move({ workspace = workspace, follow = false }))
+      end
 
-      # Media keys
-      ", XF86AudioRaiseVolume, exec, volume -i 5"
-      ", XF86AudioLowerVolume, exec, volume -d 5"
-      ", XF86AudioMute, exec, volume -m"
-      ", XF86AudioPlay, exec, media play-pause"
-      ", XF86AudioPause, exec, media pause"
-      ", XF86AudioStop, exec, media stop"
-      ", XF86AudioNext, exec, media next"
-      ", XF86AudioPrev, exec, media previous"
-    ];
+      -- Additional dwm-like bindings
+      hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "previous" }))
+      hl.bind("SUPER + SHIFT + P", hl.dsp.layout("swapwithmaster"))
 
-    # Mouse bindings
-    bindm = [
-      "$mod, mouse:272, movewindow"
-      "$mod, mouse:273, resizewindow"
-    ];
+      -- Scroll through existing workspaces
+      hl.bind("SUPER + mouse_down", hs.dsp.focus({ workspace = "e+1" }))
+      hl.bind("SUPER + mouse_up", hs.dsp.focus({ workspace = "e-1" }))
+
+      -- Media keys
+      hl.bind("XF86AudioRaiseVolume", exec("volume -i 5"))
+      hl.bind("XF86AudioLowerVolume", exec("volume -d 5"))
+      hl.bind("XF86AudioMute", exec("volume -m"))
+      hl.bind("XF86AudioPlay", exec("media play-pause"))
+      hl.bind("XF86AudioPause", exec("media pause"))
+      hl.bind("XF86AudioStop", exec("media stop"))
+      hl.bind("XF86AudioNext", exec("media next"))
+      hl.bind("XF86AudioPrev", exec("media prev"))
+
+      -- Mouse bindings
+      hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
+      hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+    '';
   };
+
+  /*
+    wayland.windowManager.hyprland.extraLuaFiles."hyprgrass" = {
+      autoLoad = true;
+      content = ''
+        local hs = require("hyprsplit")
+
+        local dispatch = function(dispatcher)
+          return function()
+            hl.dispatch(dispatcher)
+          end
+        end
+
+        hl.plugin.hyprgrass.gesture {
+          pattern = { kind = "swipe", fingers = 4, direction = "down" },
+          action = dispatch(hl.dsp.window.close()),
+        }
+
+        hl.plugin.hyprgrass.gesture {
+          pattern = { kind = "tap", fingers = 3 },
+          action = dispatch(hl.dsp.exec_cmd("rofi -show drun")),
+        }
+
+        hl.plugin.hyprgrass.gesture {
+          pattern = { kind = "edge", origin = "right", direction = "left" },
+          action = dispatch(hs.dsp.focus({ workspace = "+1" })),
+        }
+
+        hl.plugin.hyprgrass.gesture {
+          pattern = { kind = "edge", origin = "left", direction = "right" },
+          action = dispatch(hs.dsp.focus({ workspace = "-1" })),
+        }
+      '';
+    };
+  */
 }

@@ -52,10 +52,7 @@
       inputs.hyprland.follows = "hyprland";
     };
 
-    split-monitor-workspaces = {
-      url = "github:Duckonaut/split-monitor-workspaces";
-      inputs.hyprland.follows = "hyprland";
-    };
+    hyprsplit.url = "github:shezdy/hyprsplit";
 
     # Custom modules
     spicetify-nix = {

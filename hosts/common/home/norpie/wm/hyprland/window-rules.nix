@@ -1,24 +1,20 @@
 {...}: {
-  wayland.windowManager.hyprland.settings = {
-    windowrule = [
-      # Float by class
-      "float on, match:class dialog"
-      "float on, match:class utility"
-      "float on, match:class toolbar"
-      "float on, match:class splash"
-      "float on, match:class rustdesk"
-      "float on, match:class Rustdesk"
+  wayland.windowManager.hyprland.settings.window_rule = [
+    # Float by class
+    { match.class = "dialog"; float = true; }
+    { match.class = "utility"; float = true; }
+    { match.class = "toolbar"; float = true; }
+    { match.class = "splash"; float = true; }
+    { match.class = "rustdesk"; float = true; }
+    { match.class = "Rustdesk"; float = true; }
 
-      # Float by title
-      "float on, match:title Voice Dictation"
+    # Float by title
+    { match.title = "Voice Dictation"; float = true; }
 
-      # Workspace assignments
-      "workspace 1, match:title Entertainment"
-      "workspace 2, match:class Spotify"
-      "monitor DP-3, match:title Discord"
-      "workspace 20 silent, match:title Discord"
-      "workspace 4, match:class plexmediaplayer"
-      "workspace 9, match:title qBittorrent"
-    ];
-  };
+    # Workspace assignments
+    { match.title = "Entertainment"; workspace = "1"; }
+    { match.class = "Spotify"; workspace = "2"; }
+    { match.class = "plexmediaplayer"; workspace = "4"; }
+    { match.title = "qBittorrent"; workspace = "9"; }
+  ];
 }
