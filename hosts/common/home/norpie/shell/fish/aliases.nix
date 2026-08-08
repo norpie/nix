@@ -73,7 +73,7 @@
       mv = "mv -v";
 
       # AI
-      claude = "claude -c --verbose --dangerously-skip-permissions";
+      claude = "claude --verbose --dangerously-skip-permissions";
 
       # Bat theme
       bat = "bat --theme='Catppuccin Mocha'";
