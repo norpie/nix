@@ -43,6 +43,7 @@
     protontricks
     prismlauncher
     sgdboop
+    steamcmd
   ];
 
   environment.sessionVariables = {
