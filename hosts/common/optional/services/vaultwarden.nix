@@ -1,10 +1,14 @@
-{ config, ... }: {
+{ config, pkgs, ... }:
+let
+    domain = "jupiter.tail9cc75d.ts.net";
+    certificateDirectory = "/var/lib/vaultwarden-tls";
+in {
     services.vaultwarden = {
         enable = true;
         backupDir = "/mnt/data/data/vaultwarden";
         environmentFile = "/var/lib/vaultwarden/vaultwarden.env";
         config = {
-            DOMAIN = "https://jupiter.tail9cc75d.ts.net";
+            DOMAIN = "https://${domain}";
             SIGNUPS_ALLOWED = false;
 
             ROCKET_ADDRESS = "127.0.0.1";
@@ -13,32 +17,60 @@
         };
     };
 
-    # Request Tailscale certificate for the magic DNS hostname
-    systemd.services."tailscale-cert-vaultwarden" = {
+    # Store the certificate outside Tailscale's private state directory so
+    # tailscaled can safely restore its state directory to mode 0700.
+    systemd.services.tailscale-cert-vaultwarden = {
         description = "Request Tailscale certificate for Vaultwarden";
-        wantedBy = [ "multi-user.target" ];
-        after = [ "tailscale.service" ];
+        wants = [ "tailscaled.service" ];
+        after = [ "tailscaled.service" ];
         serviceConfig = {
             Type = "oneshot";
-            RemainAfterExit = true;
             User = "root";
+            Group = "nginx";
+            StateDirectory = "vaultwarden-tls";
+            StateDirectoryMode = "0750";
+            UMask = "0027";
         };
         script = ''
-            /run/current-system/sw/bin/tailscale cert jupiter.tail9cc75d.ts.net
-            chmod 755 /var/lib/tailscale /var/lib/tailscale/certs
-            chmod 644 /var/lib/tailscale/certs/jupiter.tail9cc75d.ts.net.*
+            certificate=${certificateDirectory}/${domain}.crt
+            key=${certificateDirectory}/${domain}.key
+
+            rm -f "$certificate.tmp" "$key.tmp"
+            ${pkgs.tailscale}/bin/tailscale cert \
+                --min-validity=720h \
+                --cert-file="$certificate.tmp" \
+                --key-file="$key.tmp" \
+                ${domain}
+            chmod 0640 "$certificate.tmp" "$key.tmp"
+            mv "$certificate.tmp" "$certificate"
+            mv "$key.tmp" "$key"
+
+            ${pkgs.systemd}/bin/systemctl try-reload-or-restart --no-block nginx.service
         '';
     };
 
-    systemd.services.nginx.after = [ "tailscale-cert-vaultwarden.service" ];
+    systemd.timers.tailscale-cert-vaultwarden = {
+        description = "Renew the Vaultwarden Tailscale certificate";
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+            OnCalendar = "daily";
+            Persistent = true;
+            RandomizedDelaySec = "1h";
+        };
+    };
+
+    systemd.services.nginx = {
+        wants = [ "tailscale-cert-vaultwarden.service" ];
+        after = [ "tailscale-cert-vaultwarden.service" ];
+    };
 
     services.nginx = {
         enable = true;
-        virtualHosts."jupiter.tail9cc75d.ts.net" = {
+        virtualHosts.${domain} = {
             enableACME = false;
             forceSSL = true;
-            sslCertificate = "/var/lib/tailscale/certs/jupiter.tail9cc75d.ts.net.crt";
-            sslCertificateKey = "/var/lib/tailscale/certs/jupiter.tail9cc75d.ts.net.key";
+            sslCertificate = "${certificateDirectory}/${domain}.crt";
+            sslCertificateKey = "${certificateDirectory}/${domain}.key";
             locations."/" = {
                 proxyPass = "http://127.0.0.1:${toString config.services.vaultwarden.config.ROCKET_PORT}";
                 proxyWebsockets = true;
