@@ -77,6 +77,9 @@
     gh
     gh-dash
 
+    # alt repositories
+    python314Packages.huggingface-hub
+
     # agents
     opencode
     claude-code
