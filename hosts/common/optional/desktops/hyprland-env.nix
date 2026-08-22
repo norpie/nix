@@ -86,7 +86,6 @@
     emulsion
     pqiv
     pix
-    gtkimageview
 
     # xorg gui applications
     kdePackages.dolphin
