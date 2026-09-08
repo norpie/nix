@@ -83,6 +83,7 @@
     # agents
     opencode
     claude-code
+    codex
 
     wakatime-cli
 
