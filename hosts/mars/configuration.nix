@@ -132,6 +132,15 @@
 
   services.fwupd.enable = true;
 
+    services.tailscale = {
+       useRoutingFeatures = lib.mkForce "client";
+       extraSetFlags = lib.mkForce [
+         "--advertise-exit-node=false"
+         "--exit-node=100.102.21.62"
+         "--exit-node-allow-lan-access=true"
+       ];
+     };
+
   # Forces a reset for specified bluetooth usb dongle.
   systemd.services.fix-generic-usb-bluetooth-dongle = {
     description = "Fixes for generic USB bluetooth dongle.";
