@@ -39,11 +39,13 @@
   environment.systemPackages = with pkgs; [
     # bottles
     # lutris
+    glib
     protonup-ng
     protontricks
     prismlauncher
     sgdboop
     steamcmd
+    winetricks
   ];
 
   environment.sessionVariables = {
