@@ -74,6 +74,7 @@
 
       # AI
       claude = "claude --verbose --dangerously-skip-permissions";
+      codex = "codex --dangerously-bypass-approvals-and-sandbox";
 
       # Bat theme
       bat = "bat --theme='Catppuccin Mocha'";
