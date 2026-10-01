@@ -1,4 +1,30 @@
 { pkgs, ... }: {
+  home-manager.users.norpie = { config, lib, ... }: let
+    steamVRBin = "${config.home.homeDirectory}/.local/share/Steam/steamapps/common/SteamVR/bin";
+    skipSetup = pkgs.writeShellScript "steamvr-skip-setup" ''
+      exec ${pkgs.python3}/bin/python3 ${./steamvr-skip-setup.py} "${steamVRBin}/vrstartup.sh"
+    '';
+  in {
+    # Steam Link can launch SteamVR from the Quest without a desktop dialog.
+    # This skips only the setcap setup, and does not enable async reprojection.
+    home.activation.steamvrSkipSetup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run ${skipSetup}
+    '';
+    systemd.user.services.steamvr-skip-setup = {
+      Unit.Description = "Skip interactive SteamVR capability setup on NixOS";
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${skipSetup}";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+    systemd.user.paths.steamvr-skip-setup = {
+      Unit.Description = "Reapply SteamVR setup workaround after updates";
+      Path.PathChanged = [ steamVRBin "${steamVRBin}/vrstartup.sh" ];
+      Install.WantedBy = [ "default.target" ];
+    };
+  };
+
   # SlimeVR udev rules (equivalent of 69-slimevr-devices.rules shipped with SlimeVR)
   services.udev.extraRules = ''
     ## QinHeng
