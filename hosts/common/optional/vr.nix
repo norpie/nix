@@ -1,4 +1,16 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
+  # Quest streaming; WiVRn selects the VR runtimes while a headset is connected.
+  services.wivrn = {
+    enable = true;
+    autoStart = true;
+    openFirewall = true;
+    steam = {
+      # Keep the existing Steam wrapper and its relocated home directory.
+      package = config.programs.steam.package;
+      importOXRRuntimes = true;
+    };
+  };
+
   home-manager.users.norpie = { config, lib, ... }: let
     steamVRBin = "${config.home.homeDirectory}/.local/share/Steam/steamapps/common/SteamVR/bin";
     skipSetup = pkgs.writeShellScript "steamvr-skip-setup" ''
