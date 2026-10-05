@@ -1,7 +1,40 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  # Older OpenVR games (including Half-Life VR) load a 32-bit vrclient.so.
+  xrizerMultilib = pkgs.symlinkJoin {
+    name = "xrizer-multilib-${pkgs.xrizer.version}";
+    paths = [ pkgs.xrizer pkgs.pkgsi686Linux.xrizer ];
+    postBuild = ''
+      test -e "$out/lib/xrizer/bin/vrclient.so"
+      test -e "$out/lib/xrizer/bin/linux64/vrclient.so"
+    '';
+  };
+  wivrn32 = (pkgs.pkgsi686Linux.wivrn.override {
+    clientLibOnly = true;
+    cudaSupport = false;
+    ovrCompatSearchPaths = "";
+  }).overrideAttrs (old: {
+    # Until the Nixpkgs dependency fix is in our pinned input: the runtime
+    # library does not use adb (only the dashboard needs Android tools).
+    buildInputs = builtins.filter
+      (p: pkgs.lib.getName p != "android-tools")
+      old.buildInputs;
+  });
+  wivrnMultilib = (pkgs.wivrn.override {
+    ovrCompatSearchPaths = "${xrizerMultilib}/lib/xrizer";
+  }).overrideAttrs (old: {
+    # WiVRn discovers manifests under its own install prefix and registers both
+    # architectures on connection, restoring the previous runtimes on disconnect.
+    postInstall = (old.postInstall or "") + ''
+      ln -s ${wivrn32}/share/openxr/1/openxr_wivrn.i686.json \
+        "$out/share/openxr/1/openxr_wivrn.i686.json"
+    '';
+  });
+in {
   # Quest streaming; WiVRn selects the VR runtimes while a headset is connected.
   services.wivrn = {
     enable = true;
+    package = wivrnMultilib;
     autoStart = true;
     openFirewall = true;
     steam = {
@@ -17,6 +50,26 @@
       exec ${pkgs.python3}/bin/python3 ${./steamvr-skip-setup.py} "${steamVRBin}/vrstartup.sh"
     '';
   in {
+    # Steam's VR flag is stored in shortcuts.vdf, but WiVRn does not show these
+    # non-Steam shortcuts in its app launcher. Publish marked shortcuts there.
+    systemd.user.services.wivrn-steam-shortcuts = {
+      Unit.Description = "Sync VR-marked non-Steam shortcuts to WiVRn";
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.python3}/bin/python3 ${./steam-wivrn-shortcuts.py}";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+    systemd.user.timers.wivrn-steam-shortcuts = {
+      Unit.Description = "Refresh WiVRn non-Steam shortcuts";
+      Timer = {
+        OnBootSec = "1min";
+        OnUnitActiveSec = "1min";
+        Unit = "wivrn-steam-shortcuts.service";
+      };
+      Install.WantedBy = [ "timers.target" ];
+    };
+
     # Steam Link can launch SteamVR from the Quest without a desktop dialog.
     # This skips only the setcap setup, and does not enable async reprojection.
     home.activation.steamvrSkipSetup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
