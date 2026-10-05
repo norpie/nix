@@ -41,6 +41,8 @@
     # Hipfire
     hipfire.url = "github:Kaden-Schutt/hipfire";
 
+    hermes-agent.url = "github:NousResearch/hermes-agent";
+
     # Overlays
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
 

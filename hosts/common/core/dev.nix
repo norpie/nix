@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{pkgs, inputs, ...}: {
   environment.systemPackages = with pkgs; [
     # General development tools
     gnumake
@@ -84,6 +84,7 @@
     opencode
     claude-code
     codex
+    inputs.hermes-agent.packages.${pkgs.system}.default
 
     wakatime-cli
 
