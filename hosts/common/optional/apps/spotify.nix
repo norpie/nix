@@ -3,18 +3,18 @@
   inputs,
   ...
 }: let
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
 in {
   imports = [
     inputs.spicetify-nix.nixosModules.default
   ];
 
-  programs.spicetify = {
-    enable = true;
-    theme = spicePkgs.themes.comfy;
-    colorScheme = "catppuccin-mocha";
-
-    enabledExtensions = with spicePkgs.extensions; [
+   programs.spicetify = {
+     enable = true;
+     enabledExtensions = with spicePkgs.extensions; [
+       adblockify
+       hidePodcasts
+       shuffle # shuffle+ (special characters are sanitized out of extension names)
       fullAppDisplay
       shuffle
       hidePodcasts
@@ -25,16 +25,16 @@ in {
       songStats
       showQueueDuration
       copyToClipboard
-      betterGenres
       savePlaylists
       playNext
       copyLyrics
       sectionMarker
       beautifulLyrics
       oneko
-    ];
-  };
-
+     ];
+     theme = spicePkgs.themes.catppuccin;
+     colorScheme = "mocha";
+   };
   environment.systemPackages = with pkgs; [
     spotify
     ncspot

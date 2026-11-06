@@ -20,9 +20,9 @@
   #   buildInputs = oldAttrs.buildInputs ++ [pkgs.krb5];
   # });
 in {
-  # imports = [
-    # (configLib.relativeToRoot "hosts/common/optional/apps/spotify.nix")
-  # ];
+  imports = [
+    (configLib.relativeToRoot "hosts/common/optional/apps/spotify.nix")
+  ];
 
   environment.systemPackages = with pkgs; [
     mpv
