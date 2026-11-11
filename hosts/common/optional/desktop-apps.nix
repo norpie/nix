@@ -61,6 +61,9 @@ in {
       withVencord = true;
     })
 
+    (pkgs.discord-canary.override {
+    })
+
     plex-desktop
 
     gimp
