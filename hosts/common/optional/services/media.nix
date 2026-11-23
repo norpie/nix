@@ -7,6 +7,7 @@
     groups.media = {
       name = "media";
     };
+    users.immich.extraGroups = [ "render" "video" ];
     users.mediamanager = {
       isSystemUser = true;
       home = "/mnt/data/data/prowlarr";
@@ -16,6 +17,17 @@
     };
   };
   services = {
+    postgresql.dataDir = "/mnt/data/data/immich/postgresql";
+    immich = {
+      enable = true;
+      mediaLocation = "/mnt/data/immich-media";
+      host = "";
+      openFirewall = true;
+      accelerationDevices = [
+        "/dev/dri/renderD128"
+        "/dev/kfd"
+      ];
+    };
     plex = {
       enable = true;
       user = "mediamanager";
@@ -96,6 +108,25 @@
         group = "media";
     };
   };
+
+  systemd.services.immich-storage-setup = {
+    description = "Create Immich storage directories";
+    unitConfig.RequiresMountsFor = [ "/mnt/data" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      ${pkgs.coreutils}/bin/install -d -m 0750 -o postgres -g postgres /mnt/data/data/immich
+      ${pkgs.coreutils}/bin/install -d -m 0700 -o postgres -g postgres /mnt/data/data/immich/postgresql
+      ${pkgs.coreutils}/bin/install -d -m 0700 -o immich -g immich /mnt/data/immich-media
+    '';
+  };
+
+  systemd.services.postgresql = {
+    requires = [ "immich-storage-setup.service" ];
+    after = [ "immich-storage-setup.service" ];
+  };
+
+  systemd.services.immich-server.unitConfig.RequiresMountsFor = [ "/mnt/data/immich-media" ];
+
   virtualisation.oci-containers = {
     backend = "docker";
     containers.byparr = {
