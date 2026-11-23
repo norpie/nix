@@ -14,18 +14,39 @@
       enable = true;
       implementation = "broker";
     };
-    displayManager = {
-      autoLogin = {
-        enable = true;
-        user = "norpie";
+    greetd = {
+      enable = true;
+      settings = {
+        initial_session = {
+          command = "${pkgs.uwsm}/bin/uwsm start hyprland.desktop";
+          user = "norpie";
+        };
+        default_session.command = "${pkgs.greetd}/bin/agreety --cmd '${pkgs.uwsm}/bin/uwsm start hyprland.desktop'";
       };
-    };
-    hypridle = {
-        enable = true;
     };
   };
 
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+  };
+  programs.hyprlock.enable = true;
+
   programs.dconf.enable = true;
+
+  # Hyprlock exits without a config; use this when a host has no user config.
+  environment.etc."xdg/hypr/hyprlock.conf".text = ''
+    background {
+      color = rgba(30, 30, 46, 1.0)
+    }
+
+    input-field {
+      size = 300, 60
+      position = 0, 0
+      halign = center
+      valign = center
+    }
+  '';
 
   # add system packages
   environment.systemPackages = with pkgs; [
@@ -106,7 +127,6 @@
 
     # hypr*
     hyprpaper
-    hyprlock
     hyprpolkitagent
     hyprsunset
     hyprpicker
