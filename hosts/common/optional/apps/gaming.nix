@@ -8,6 +8,7 @@
     openFirewall = true;
     settings = {
       sunshine_name = "jupiter";
+      capture = "wlr";
     };
   };
   hardware.xpadneo.enable = true;
