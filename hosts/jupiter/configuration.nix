@@ -71,6 +71,14 @@
 
   networking.hostName = "jupiter";
 
+  # Extra swap space for memory spikes. The existing swap partition is in hardware.nix.
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024; # MiB
+    }
+  ];
+
   environment.systemPackages = with pkgs; [
     javaPackages.compiler.temurin-bin.jre-25
     # surrealdb
