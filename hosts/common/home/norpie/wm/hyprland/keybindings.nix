@@ -54,7 +54,7 @@
       -- Window management
       hl.bind("SUPER + Q", hl.dsp.window.close())
       hl.bind("SUPER + SHIFT + C", hl.dsp.exit())
-      hl.bind("SUPER + F", exec("toggle-fullscreen"))
+      hl.bind("SUPER + F", hl.dsp.window.fullscreen({ action = "toggle" }))
       hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 
       -- Move focus (falls back to the adjacent monitor at an edge)
