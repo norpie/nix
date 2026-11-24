@@ -72,6 +72,8 @@ in {
     fontforge-gtk
 
     onlyoffice-desktopeditors
+
+    moonlight-qt
   ];
 
   programs = {
