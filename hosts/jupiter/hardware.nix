@@ -25,7 +25,7 @@
     };
 
   fileSystems."/home/norpie/.local/share/Steam" =
-    { device = "/dev/disk/by-uuid/535971e3-9717-40ca-8fc6-3689940abdb4";
+    { device = "/dev/disk/by-uuid/4d90aebe-326b-45a3-8a3e-4ac90f6a389a";
       fsType = "btrfs";
     };
 
