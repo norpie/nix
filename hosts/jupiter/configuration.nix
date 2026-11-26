@@ -69,6 +69,9 @@
     resolution = "1080p";
   };
 
+  # tandem gives the GPU its title memory through udmabuf, which allows 64 MiB per buffer by default.
+  boot.kernelParams = [ "udmabuf.size_limit_mb=16384" ];
+
   networking.hostName = "jupiter";
 
   # Extra swap space for memory spikes. The existing swap partition is in hardware.nix.
