@@ -32,6 +32,33 @@
   };
   programs.hyprlock.enable = true;
 
+  # Keep tmux outside UWSM's Hyprland service cgroup so a compositor crash
+  # does not terminate the tmux server and its sessions.
+  users.users.norpie.linger = true;
+  systemd.user.services.tmux = {
+    description = "Persistent tmux server";
+    wantedBy = ["graphical-session.target"];
+    after = ["graphical-session.target"];
+    # TPM and tmux.conf run shell scripts and commands from the usual user PATH.
+    path = with pkgs; [
+      bash
+      tmux
+      git
+      fzf
+      "/home/norpie/.local"
+      "/etc/profiles/per-user/norpie"
+      "/run/current-system/sw"
+    ];
+    unitConfig.StartLimitIntervalSec = 0;
+    serviceConfig = {
+      ExecStart = "${pkgs.tmux}/bin/tmux -D";
+      # tmux.conf uses $TERM when setting default-terminal.
+      Environment = "TERM=alacritty";
+      Restart = "always";
+      RestartSec = "10s";
+    };
+  };
+
   programs.dconf.enable = true;
 
   # Hyprlock exits without a config; use this when a host has no user config.
