@@ -6,11 +6,6 @@
     syncthing = {
       settings = {
         folders = {
-          "hs" = {
-            id = "za4mt-vatzw";
-            path = "/home/norpie/hs";
-            devices = ["jupiter" "venus" "luna" "phone"];
-          };
           "notes" = {
             id = "dcee5-k9bqk";
             path = "/home/norpie/notes";
@@ -30,11 +25,6 @@
             id = "pc9rq-s2mfn";
             path = "/home/norpie/.config/wallpapers";
             devices = ["jupiter" "venus"];
-          };
-          "work" = {
-            id = "za4mr-vatzw";
-            path = "/home/norpie/work";
-            devices = ["jupiter"];
           };
         };
       };
