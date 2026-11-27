@@ -58,6 +58,8 @@
       tmux
       git
       fzf
+      # Setuid binaries such as sudo live here; must precede the system profile.
+      "/run/wrappers"
       "/home/norpie/.local"
       "/etc/profiles/per-user/norpie"
       "/run/current-system/sw"
