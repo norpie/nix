@@ -84,7 +84,10 @@
     };
   };
 
-  environment.sessionVariables = {LIBVA_DRIVER_NAME = "iHD";};
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "iHD";
+    VDPAU_DRIVER = "va_gl";
+  };
 
   systemd.services.docker.wantedBy = lib.mkForce [ ];
 

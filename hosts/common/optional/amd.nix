@@ -48,7 +48,10 @@
     ];
   };
 
-  environment.sessionVariables = {"LIBVA_DRIVER_NAME" = "radeonsi";};
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "radeonsi";
+    VDPAU_DRIVER = "radeonsi";
+  };
 
   nixpkgs.config = {
     rocmSupport = true;

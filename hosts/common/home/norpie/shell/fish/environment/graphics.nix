@@ -13,11 +13,6 @@
   '';
 
   home.sessionVariables = {
-    # Hardware acceleration (host-specific, but defined for desktop)
-    # Note: Conditional on $HOST in original zsh config, keeping unconditional for now
-    LIBVA_DRIVER_NAME = "radeonsi";
-    VDPAU_DRIVER = "radeonsi";
-
     # Wayland
     SDL_VIDEO_DRIVER = "wayland";
 
