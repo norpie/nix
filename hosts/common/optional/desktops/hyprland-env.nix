@@ -32,13 +32,16 @@
   };
   programs.hyprlock.enable = true;
 
-  # Keep tmux outside UWSM's Hyprland service cgroup so a compositor crash
-  # does not terminate the tmux server and its sessions.
+  # tmux runs as its own user service, outside UWSM's graphical slices, so a
+  # compositor crash or logout cannot kill it. Pane processes inherit the
+  # server's slice, so they survive too. Lingering keeps the user manager up
+  # without any login session.
   users.users.norpie.linger = true;
   systemd.user.services.tmux = {
     description = "Persistent tmux server";
-    wantedBy = ["graphical-session.target"];
-    after = ["graphical-session.target"];
+    wantedBy = ["default.target"];
+    # A rebuild that touches this unit must not kill every session.
+    restartIfChanged = false;
     # TPM and tmux.conf run shell scripts and commands from the usual user PATH.
     path = with pkgs; [
       bash
@@ -51,7 +54,17 @@
     ];
     unitConfig.StartLimitIntervalSec = 0;
     serviceConfig = {
-      ExecStart = "${pkgs.tmux}/bin/tmux -D";
+      # -D keeps the server in the foreground with exit-empty off. Any command
+      # given with -D would need a terminal, so none is passed. If a terminal
+      # already started a server on the default socket, wait for it to exit
+      # instead of failing and retrying every RestartSec.
+      ExecStart = pkgs.writeShellScript "tmux-server" ''
+        if tmux list-sessions >/dev/null 2>&1; then
+          echo "another tmux server owns the default socket; waiting for it to exit"
+          while tmux list-sessions >/dev/null 2>&1; do sleep 30; done
+        fi
+        exec tmux -D
+      '';
       # tmux.conf uses $TERM when setting default-terminal.
       Environment = "TERM=alacritty";
       Restart = "always";
