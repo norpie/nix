@@ -48,6 +48,7 @@
   ];
 
   # Boot configuration
+  boot.kernelModules = ["uinput"];
   boot.loader.grub.theme = pkgs.lenovo-thinkpad-grub-theme.override {
     scale = "1.5x";
     mode = "light";
@@ -152,6 +153,17 @@
     script = builtins.readFile ./scripts/hack.usb.reset;
     scriptArgs = "8087:0aaa"; # Vendor ID and Product ID here
     serviceConfig.Type = "oneshot";
+  };
+
+  systemd.services.trackpoint-buttons-only = {
+    description = "Keep ThinkPad upper buttons while filtering faulty TrackPoint motion";
+    wantedBy = ["multi-user.target"];
+    after = ["systemd-udevd.service"];
+    serviceConfig = {
+      ExecStart = "${pkgs.python3}/bin/python3 ${./scripts/trackpoint-buttons.py}";
+      Restart = "always";
+      RestartSec = "5s";
+    };
   };
 
   programs.kdeconnect.enable = true;
