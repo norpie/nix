@@ -29,6 +29,16 @@
   programs.hyprland = {
     enable = true;
     withUWSM = true;
+    # start-hyprland hardcodes --safe-mode when it restarts Hyprland after a
+    # crash. Restart with the normal config instead.
+    package = pkgs.hyprland.overrideAttrs (old: {
+      postPatch =
+        (old.postPatch or "")
+        + ''
+          substituteInPlace start/src/main.cpp \
+            --replace-fail "safeMode = true;" "safeMode = false;"
+        '';
+    });
   };
   programs.hyprlock.enable = true;
 
