@@ -36,7 +36,7 @@
       timeout = 3;
     };
     consoleLogLevel = 0;
-    initrd.verbose = false;
+        # initrd.verbose = false;
     plymouth = {
       enable = true;
       themePackages = with pkgs; [
