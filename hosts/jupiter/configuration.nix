@@ -101,7 +101,7 @@
           --add-flags "-platformtheme gtk3"
       '';
     })
-    openscad-unstable
+        # openscad-unstable
 
     # android-studio-full
     # androidenv.androidPkgs.tools
