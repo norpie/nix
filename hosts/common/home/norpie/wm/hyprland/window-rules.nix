@@ -16,7 +16,8 @@
     { match.class = "Spotify"; workspace = "2"; }
     { match.class = "plexmediaplayer"; workspace = "4"; }
     { match.title = "qBittorrent"; workspace = "9"; }
-    { match.class = "tandem.exe"; workspace = "8"; }
+    { match.class = "^tandem$"; workspace = "8"; }
+    { match.class = "^tandem\\.exe$"; workspace = "1 silent"; }
 
     # XCL hides the game's own window with DWM cloaking, which Wine ignores; it shows empty and white.
     # A monitor field here moved focus there, so XCL's own window opened on that monitor too.
