@@ -37,6 +37,7 @@
       };
 
       ecosystem.no_update_news = true;
+      ecosystem.no_donation_nag = true;
 
       misc = {
         force_default_wallpaper = -1;
