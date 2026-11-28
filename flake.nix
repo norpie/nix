@@ -39,7 +39,7 @@
     # };
 
     # Hipfire
-    hipfire.url = "github:Kaden-Schutt/hipfire";
+        # hipfire.url = "github:Kaden-Schutt/hipfire";
 
     hermes-agent.url = "github:NousResearch/hermes-agent";
 
@@ -66,9 +66,9 @@
   outputs = {
     self,
     nixpkgs,
-    home-manager, 
+    home-manager,
     nixos-wsl,
-    hipfire,
+    # hipfire,
     # lix-module,
     ...
   } @ inputs: let
@@ -83,7 +83,7 @@
         modules = [
           (configLib.relativeToRoot "hosts/jupiter/configuration.nix")
           home-manager.nixosModules.home-manager
-          hipfire.nixosModules.default
+          # hipfire.nixosModules.default
           # lix-module.nixosModules.default
         ];
       };
