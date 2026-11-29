@@ -9,6 +9,7 @@
     settings = {
       sunshine_name = "jupiter";
       capture = "wlr";
+      encoder = "software";
     };
   };
   hardware.xpadneo.enable = true;
