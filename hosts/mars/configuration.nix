@@ -31,6 +31,7 @@
     (configLib.relativeToRoot "hosts/common/optional/desktop-apps.nix")
     (configLib.relativeToRoot "hosts/common/optional/desktops/hyprland-env.nix")
     # (configLib.relativeToRoot "hosts/common/optional/desktops/dwm-env.nix")
+    (configLib.relativeToRoot "hosts/common/optional/claude-usage.nix")
     (configLib.relativeToRoot "hosts/common/optional/latex.nix")
 
     # Load optional apps

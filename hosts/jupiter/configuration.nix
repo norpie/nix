@@ -44,6 +44,7 @@
     (configLib.relativeToRoot "hosts/common/optional/desktop-apps.nix")
     (configLib.relativeToRoot "hosts/common/optional/apps/gaming.nix")
     (configLib.relativeToRoot "hosts/common/optional/vr.nix")
+    (configLib.relativeToRoot "hosts/common/optional/claude-usage.nix")
 
     # Load miscellaneous configurations.
     (configLib.relativeToRoot "hosts/common/optional/virtualization.nix")
