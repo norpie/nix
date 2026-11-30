@@ -8,7 +8,7 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
@@ -34,13 +34,18 @@
       fsType = "btrfs";
     };
 
+  fileSystems."/mnt/media" =
+    { device = "/dev/disk/by-uuid/7a9952eb-96b0-464d-ba89-451b78b6ba5f";
+      fsType = "btrfs";
+    };
+
   fileSystems."/mnt/data" =
     { device = "/dev/disk/by-uuid/3525dd03-fb5f-44b9-ca4e-fa8c4ba3911e";
       fsType = "btrfs";
     };
 
-  fileSystems."/mnt/media" =
-    { device = "/dev/disk/by-uuid/7a9952eb-96b0-464d-ba89-451b78b6ba5f";
+  fileSystems."/home/norpie/repos/Leonida" =
+    { device = "/dev/disk/by-uuid/7157c751-2f6e-4473-9074-bf49db248b97";
       fsType = "btrfs";
     };
 
