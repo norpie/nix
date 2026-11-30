@@ -73,7 +73,10 @@
   };
 
   # tandem gives the GPU its title memory through udmabuf, which allows 64 MiB per buffer by default.
-  boot.kernelParams = [ "udmabuf.size_limit_mb=16384" ];
+  boot.kernelParams = [ "udmabuf.size_limit_mb=16384" "amdgpu.vm_update_mode=3" ];
+  # Wine uses /dev/ntsync for the title's waits and events when it exists; without it each is a wineserver call.
+  boot.kernelModules = [ "ntsync" ];
+
 
   networking.hostName = "jupiter";
 
