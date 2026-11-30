@@ -31,6 +31,7 @@
     (configLib.relativeToRoot "hosts/common/optional/services/search.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/nas.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/qbittorrent.nix")
+    (configLib.relativeToRoot "hosts/common/optional/services/ntfy.nix")
     # (configLib.relativeToRoot "hosts/common/optional/services/deluge.nix")
 
     # Load the optionals.
@@ -45,6 +46,7 @@
     (configLib.relativeToRoot "hosts/common/optional/apps/gaming.nix")
     (configLib.relativeToRoot "hosts/common/optional/vr.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-usage.nix")
+    (configLib.relativeToRoot "hosts/common/optional/claude-notify.nix")
 
     # Load miscellaneous configurations.
     (configLib.relativeToRoot "hosts/common/optional/virtualization.nix")
