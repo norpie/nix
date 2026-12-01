@@ -24,6 +24,7 @@
     (configLib.relativeToRoot "hosts/common/optional/services/tailscale.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/rustdesk.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/bluetooth.nix")
+    (configLib.relativeToRoot "hosts/common/optional/services/jupiter-mounts.nix")
 
     # (configLib.relativeToRoot "hosts/common/optional/virtualization.nix")
 
@@ -93,6 +94,10 @@
   };
 
   systemd.services.docker.wantedBy = lib.mkForce [ ];
+
+  # Don't hold boot for network-online.target; nothing on this laptop needs
+  # the network before login (jupiter shares are mounted dynamically).
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   # nixpkgs.config.packageOverrides = pkgs: {
   #   intel-vaapi-driver = pkgs.intel-vaapi-driver.override {enableHybridCodec = true;};
