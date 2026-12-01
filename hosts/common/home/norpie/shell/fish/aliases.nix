@@ -75,7 +75,6 @@
       # AI
       claude = "claude --verbose --dangerously-skip-permissions";
       codex = "codex --dangerously-bypass-approvals-and-sandbox";
-      hermes = "hermes --tui --yolo";
       lc = "little-coder";
 
       # Bat theme

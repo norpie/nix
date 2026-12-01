@@ -84,7 +84,6 @@
     opencode
     claude-code
     codex
-    inputs.hermes-agent.packages.${pkgs.system}.default
 
     wakatime-cli
 

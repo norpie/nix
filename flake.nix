@@ -20,14 +20,32 @@
     # Nixpkgs pr
     # nixpkgs.url = "github:mschwaig/nixpkgs/comically-bad-rocm-workaround";
 
-    hardware.url = "github:NixOS/nixos-hardware";
-    sops-nix.url = "github:Mic92/sops-nix";
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+    hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Norpie's suckless builds
-    dwm.url = "github:norpie/dwm";
-    st.url = "github:norpie/st";
-    dmenu.url = "github:norpie/dmenu";
+    dwm = {
+      url = "github:norpie/dwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    st = {
+      url = "github:norpie/st";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dmenu = {
+      url = "github:norpie/dmenu";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -41,8 +59,6 @@
     # Hipfire
         # hipfire.url = "github:Kaden-Schutt/hipfire";
 
-    hermes-agent.url = "github:NousResearch/hermes-agent";
-
     # Claude usage monitor and waybar module
     claude-stuff = {
       url = "github:norpie/claude-stuff";
@@ -50,7 +66,10 @@
     };
 
     # Overlays
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+    neovim-nightly-overlay = {
+      url = "github:nix-community/neovim-nightly-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Hyprland
     hyprland.url = "github:hyprwm/Hyprland";
@@ -60,7 +79,11 @@
       inputs.hyprland.follows = "hyprland";
     };
 
-    hyprsplit.url = "github:shezdy/hyprsplit";
+    hyprsplit = {
+      url = "github:shezdy/hyprsplit";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.hyprland.follows = "hyprland";
+    };
 
     # Custom modules
     spicetify-nix = {
