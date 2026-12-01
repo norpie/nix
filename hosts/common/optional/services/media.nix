@@ -3,6 +3,21 @@
   lib,
   ...
 }: {
+  # immich-ml uses torch only as a test dependency of safetensors, onnx-ir and
+  # onnxscript. The global rocmSupport would otherwise build ROCm torch and
+  # aotriton from source. GPU inference goes through onnxruntime, which keeps ROCm.
+  nixpkgs.overlays = [
+    (final: prev: {
+      immich-ml = prev.immich-ml.override {
+        python3 = prev.python3.override {
+          packageOverrides = pyFinal: pyPrev: {
+            torch = pyPrev.torch.override { rocmSupport = false; };
+          };
+        };
+      };
+    })
+  ];
+
   users = {
     groups.media = {
       name = "media";
