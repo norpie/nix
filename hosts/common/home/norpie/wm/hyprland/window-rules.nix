@@ -8,6 +8,15 @@
     { match.class = "rustdesk"; float = true; }
     { match.class = "Rustdesk"; float = true; }
 
+    # The Claude usage window (claude-usage-app): floating at its designed size, bottom right, just above
+    # the 31 px bottom bar with the 8 px outer gap.
+    {
+      match.class = "^claude-usage$";
+      float = true;
+      size = "560 750";
+      move = "monitor_w-window_w-8 monitor_h-window_h-39";
+    }
+
     # Float by title
     { match.title = "Voice Dictation"; float = true; }
 
