@@ -27,6 +27,7 @@ in {
   environment.systemPackages = with pkgs; [
     mpv
 
+    librewolf
     google-chrome
 
     # security/ethical hacking

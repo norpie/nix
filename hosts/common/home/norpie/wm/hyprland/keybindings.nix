@@ -38,7 +38,7 @@
       hl.bind("XF86MonBrightnessDown", exec("brightness -d 5"))
 
       -- Application shortcuts
-      hl.bind("SUPER + C", exec("firefox"))
+      hl.bind("SUPER + C", exec("librewolf"))
       hl.bind("SUPER + S", exec("alacritty -e tmux new-session -A -s ncspot ncspot"))
       hl.bind("SUPER + W", exec("wallpaper --gui"))
       hl.bind("SUPER + P", exec("system-config-printer"))
