@@ -3,5 +3,9 @@
   # core/network.nix today; this keeps the port open if it is turned on.
   networking.firewall.allowedTCPPorts = [47810];
   # The addresses (LAN, then Tailscale name and IP) are detected; `claude-hub pair` shows the QR code.
-  home-manager.users.norpie.services.claude-hub.enable = true;
+  home-manager.users.norpie.services.claude-hub = {
+    enable = true;
+    # Clients browse, make folders in and start sessions under these.
+    roots = ["~/repos"];
+  };
 }
