@@ -28,6 +28,7 @@
     "file_mode=0755"
     "dir_mode=0755"
     "vers=3.1.1"
+    "seal"
     "soft" # return errors instead of hanging when jupiter disappears
     "echo_interval=15" # notice a dead server faster than the 60s default
     "actimeo=1"

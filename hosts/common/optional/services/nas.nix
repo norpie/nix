@@ -12,6 +12,7 @@
           workgroup = "WORKGROUP";
           "server role" = "standalone server";
           "allow insecure wide links" = true;
+          "server smb encrypt" = "required";
         };
         data = {
           comment = "Data drive";

@@ -66,6 +66,13 @@ in {
 
     services.nginx = {
         enable = true;
+        # Records which key exchange group each client negotiates, to check
+        # that every client offers X25519MLKEM768 before requiring it.
+        commonHttpConfig = ''
+            log_format tls '$time_iso8601 $remote_addr $ssl_protocol $ssl_curve '
+                           '"$request" $status "$http_user_agent"';
+            access_log /var/log/nginx/access.log tls;
+        '';
         virtualHosts.${domain} = {
             enableACME = false;
             forceSSL = true;
