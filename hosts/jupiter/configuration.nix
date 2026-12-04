@@ -32,6 +32,7 @@
     (configLib.relativeToRoot "hosts/common/optional/services/nas.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/qbittorrent.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/ntfy.nix")
+    (configLib.relativeToRoot "hosts/common/optional/services/ky-devnet.nix")
     # (configLib.relativeToRoot "hosts/common/optional/services/deluge.nix")
 
     # Load the optionals.
