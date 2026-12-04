@@ -9,7 +9,7 @@ This is Norpie's personal NixOS configuration repository using Nix flakes. It ma
 ## Key Commands
 
 ### Building and Switching
-- YOU ARE NOT ALLOWED TO SWITCH/BUILD, YOU CAN ONLY SUGGEST THAT THE USER DOES IT USING THE FOLLOWING COMMANDS: `./build.sh` and `./switch.sh` scripts are provided for building and switching the NixOS configuration on the current host.
+- YOU ARE NOT ALLOWED TO SWITCH/BUILD BY YOURSELF, YOU CAN ASK FOR EXPLICIT PERMISSION: `./build.sh` and `./switch.sh` scripts are provided for building and switching the NixOS configuration on the current host.
 
 ### Development and Testing
 - `nix flake check` - Validate flake configuration
@@ -29,7 +29,7 @@ This is Norpie's personal NixOS configuration repository using Nix flakes. It ma
 ### Host Configurations
 The repository supports multiple host systems defined in `flake.nix`:
 
-- **jupiter**: Main desktop/workstation configuration 
+- **jupiter**: Main desktop/workstation configuration
 - **venus**: Secondary host configuration
 - **mars**: Another host configuration
 - **wsl**: Windows Subsystem for Linux configuration
