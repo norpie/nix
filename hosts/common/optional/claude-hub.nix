@@ -8,4 +8,6 @@
     # Clients browse, make folders in and start sessions under these.
     roots = ["~/repos"];
   };
+  # The terminal board of every session across the paired hubs (`claude-tui pair`, then `claude-tui`).
+  home-manager.users.norpie.programs.claude-tui.enable = true;
 }
