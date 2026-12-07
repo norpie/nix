@@ -82,7 +82,8 @@
 
     # agents
     opencode
-    claude-code
+    # claude-stuff's patched build (its `patch` milestone)
+    inputs.claude-stuff.packages.${pkgs.stdenv.hostPlatform.system}.claude-code-patched
     codex
 
     wakatime-cli
