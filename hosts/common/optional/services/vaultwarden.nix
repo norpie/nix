@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
     domain = "jupiter.tail9cc75d.ts.net";
     certificateDirectory = "/var/lib/vaultwarden-tls";
@@ -16,6 +16,11 @@ in {
             ROCKET_LOG = "critical";
         };
     };
+
+    # The upstream module also runs the backup at every boot, ordered before
+    # vaultwarden; with backupDir on a spinning disk that held graphical.target
+    # back ~45s. The daily timer (Persistent) still covers it.
+    systemd.services.backup-vaultwarden.wantedBy = lib.mkForce [ ];
 
     # Store the certificate outside Tailscale's private state directory so
     # tailscaled can safely restore its state directory to mode 0700.
