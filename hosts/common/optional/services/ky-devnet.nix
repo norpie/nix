@@ -86,6 +86,10 @@
       "/" = viteServer 5173;
     };
     components = {"/" = viteServer 5175;};
+    exchange = {
+      "/api/" = api 8830;
+      "/" = viteServer 5176;
+    };
   };
 in {
   config = lib.mkMerge [
