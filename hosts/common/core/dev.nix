@@ -8,7 +8,8 @@
     websocat
     perf
     tokei
-    android-tools
+    # Google's build: mDNS discovery, so a phone's changing Wireless debugging port is found
+    androidenv.androidPkgs.platform-tools
 
     # auto runners
     entr
