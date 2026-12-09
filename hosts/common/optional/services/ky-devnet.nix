@@ -85,6 +85,7 @@
       "/api/" = api 8790;
       "/" = viteServer 5173;
     };
+    components = {"/" = viteServer 5175;};
   };
 in {
   config = lib.mkMerge [
