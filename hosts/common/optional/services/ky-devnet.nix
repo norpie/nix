@@ -90,6 +90,10 @@
       "/api/" = api 8830;
       "/" = viteServer 5176;
     };
+    legal = {
+      "/api/" = api 8840;
+      "/" = viteServer 5177;
+    };
   };
 in {
   config = lib.mkMerge [
