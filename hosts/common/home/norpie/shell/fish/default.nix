@@ -55,6 +55,46 @@ in {
       # Disable Ctrl+Z (SIGTSTP) at the terminal driver level
       stty susp undef
 
+      # Up takes the ghost text when one is shown; the next up puts back what was
+      # typed and searches history for it. History search only continues across
+      # presses when the key is bound directly to up-or-search (queuing it with
+      # commandline -f restarts it), so each step rebinds up for the next press.
+      function __ghost_up
+          if commandline --showing-suggestion; and not commandline --search-mode
+              set -g __ghost_orig (commandline | string collect)
+              set -e __ghost_accepted
+              commandline -f accept-autosuggestion
+              bind -M insert up __ghost_restore up-or-search
+          else
+              bind -M insert up up-or-search
+              if test (commandline --line) -gt 1
+                  commandline -f up-line
+              else
+                  commandline -f history-search-backward
+              end
+          end
+      end
+
+      # Runs after the queued accept-autosuggestion, so it sees the accepted line.
+      function __ghost_record
+          if set -q __ghost_orig; and not set -q __ghost_accepted
+              set -g __ghost_accepted (commandline | string collect)
+          end
+      end
+
+      function __ghost_restore
+          if set -q __ghost_accepted; and test (commandline | string collect) = "$__ghost_accepted"
+              commandline -r -- $__ghost_orig
+          end
+          set -e __ghost_orig __ghost_accepted
+          bind -M insert up up-or-search
+      end
+
+      function __ghost_reset --on-event fish_prompt
+          set -e __ghost_orig __ghost_accepted
+          bind -M insert up __ghost_up __ghost_record
+      end
+
       # Define custom key bindings function that persists across mode changes
       function fish_user_key_bindings
           fish_vi_key_bindings
@@ -62,6 +102,7 @@ in {
           # Custom keybindings
           bind -M insert \ce accept-autosuggestion  # Ctrl+E to accept suggestion
           bind -M insert \cw forward-word           # Ctrl+W to accept one word
+          bind -M insert up __ghost_up __ghost_record
           bind -M insert \cz true   # Disable Ctrl+Z in insert mode
           bind -M default \cz true  # Disable Ctrl+Z in normal mode
           bind -M visual \cz true   # Disable Ctrl+Z in visual mode
