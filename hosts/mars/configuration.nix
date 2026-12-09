@@ -25,6 +25,7 @@
     (configLib.relativeToRoot "hosts/common/optional/services/rustdesk.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/bluetooth.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/jupiter-mounts.nix")
+    (configLib.relativeToRoot "hosts/common/optional/services/ky-devnet-client.nix")
 
     # (configLib.relativeToRoot "hosts/common/optional/virtualization.nix")
 
@@ -148,8 +149,8 @@
        useRoutingFeatures = lib.mkForce "client";
        extraSetFlags = lib.mkForce [
          "--advertise-exit-node=false"
-         "--exit-node=100.102.21.62"
-         "--exit-node-allow-lan-access=true"
+         # Empty clears the exit node saved in tailscaled's state; with one set, MagicDNS skips split-DNS routes.
+         "--exit-node="
        ];
      };
 
