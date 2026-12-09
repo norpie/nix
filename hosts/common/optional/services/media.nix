@@ -142,6 +142,11 @@
 
   systemd.services.immich-server.unitConfig.RequiresMountsFor = [ "/mnt/data/immich-media" ];
 
+  # Plex's main process exits on SIGQUIT at once, but its Script Host and
+  # EasyAudioEncoder helpers ignore it, which used to hold shutdown for the
+  # full 90s default before the SIGKILL.
+  systemd.services.plex.serviceConfig.TimeoutStopSec = "10s";
+
   virtualisation.oci-containers = {
     backend = "docker";
     containers.byparr = {
