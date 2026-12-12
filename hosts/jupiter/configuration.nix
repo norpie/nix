@@ -46,6 +46,7 @@
     (configLib.relativeToRoot "hosts/common/optional/desktop-apps.nix")
     (configLib.relativeToRoot "hosts/common/optional/apps/gaming.nix")
     (configLib.relativeToRoot "hosts/common/optional/vr.nix")
+    (configLib.relativeToRoot "hosts/common/optional/viture.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-usage.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-notify.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-hub.nix")
@@ -67,6 +68,8 @@
     # Remote building server
     (configLib.relativeToRoot "hosts/common/optional/remote-building-server.nix")
   ];
+
+  viture.connector = "DP-3";
 
   # Boot configuration
   boot.loader.grub.theme = pkgs.matrix-grub-theme.override {

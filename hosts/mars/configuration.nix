@@ -38,6 +38,7 @@
     (configLib.relativeToRoot "hosts/common/optional/claude-notify.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-hub.nix")
     (configLib.relativeToRoot "hosts/common/optional/latex.nix")
+    (configLib.relativeToRoot "hosts/common/optional/viture.nix")
 
     # Load optional apps
     (configLib.relativeToRoot "hosts/common/optional/apps/gaming.nix")
@@ -52,6 +53,8 @@
     (configLib.relativeToRoot "hosts/common/optional/docker.nix")
     (configLib.relativeToRoot "hosts/common/optional/remote-building-client.nix")
   ];
+
+  viture.connector = "DP-1";
 
   # Boot configuration
   boot.kernelModules = ["uinput"];
