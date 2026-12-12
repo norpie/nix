@@ -70,6 +70,7 @@
 
     # cli tools
     jq
+    xxd
 
     # tui
     lazygit
