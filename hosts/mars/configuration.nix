@@ -31,6 +31,7 @@
 
     # Load the optionals.
     (configLib.relativeToRoot "hosts/common/optional/desktop-apps.nix")
+    (configLib.relativeToRoot "hosts/common/optional/homerow-mods.nix")
     (configLib.relativeToRoot "hosts/common/optional/desktops/hyprland-env.nix")
     # (configLib.relativeToRoot "hosts/common/optional/desktops/dwm-env.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-usage.nix")
@@ -107,7 +108,6 @@
 
   environment.systemPackages = with pkgs; [
     intel-gpu-tools
-    keyd
   ];
 
   hardware.graphics = {
@@ -118,20 +118,6 @@
       libvdpau-va-gl
       intel-ocl
     ];
-  };
-
-  services.keyd = {
-    enable = true;
-    keyboards = {
-      default = {
-        ids = ["*"];
-        settings = {
-          main = {
-            "102nd" = "oneshot(shift)";
-          };
-        };
-      };
-    };
   };
 
   services.throttled.enable = lib.mkForce false;
