@@ -1,4 +1,4 @@
-{...}: let
+{lib, ...}: let
   # Hybrid post-quantum key exchange only; classical-only peers are refused.
   kexAlgorithms = [
     "mlkem768x25519-sha256"
@@ -27,6 +27,10 @@ in {
   };
   programs.ssh = {
     startAgent = true;
+    # Each user's client config lives in ~/.config/ssh instead of ~/.ssh. It
+    # must come first: ssh keeps the first value it sees for each option, and
+    # a later Host block would scope the Include to that host only.
+    extraConfig = lib.mkBefore "Include ~/.config/ssh/config";
     inherit kexAlgorithms;
     hostKeyAlgorithms = ["^ssh-mldsa44-ed25519"];
   };

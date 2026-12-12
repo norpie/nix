@@ -100,12 +100,6 @@
       wget = "wget --hsts-file $XDG_CONFIG_HOME/wget/wget-hsts";
       mvn = "mvn -gs $XDG_CONFIG_HOME/maven/settings.xml";
       yarn = "yarn --use-yarnrc $XDG_CONFIG_HOME/yarn/config";
-
-      # SSH with XDG paths
-      ssh = "ssh -F $XDG_CONFIG_HOME/ssh/config -o UserKnownHostsFile=$HOME/.config/ssh/known_hosts";
-      scp = "scp -F $XDG_CONFIG_HOME/ssh/config -o UserKnownHostsFile=$HOME/.config/ssh/known_hosts";
-      sshfs = "sshfs -F $HOME/.config/ssh/config -o UserKnownHostsFile=$HOME/.config/ssh/known_hosts";
-      ssh-copy-id = "ssh-copy-id -F $XDG_CONFIG_HOME/ssh/config -o UserKnownHostsFile=$HOME/.config/ssh/known_hosts";
     };
 
     # Conditional aliases using Fish functions
