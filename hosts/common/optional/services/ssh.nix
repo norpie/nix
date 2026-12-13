@@ -30,7 +30,7 @@ in {
     # Each user's client config lives in ~/.config/ssh instead of ~/.ssh. It
     # must come first: ssh keeps the first value it sees for each option, and
     # a later Host block would scope the Include to that host only.
-    extraConfig = lib.mkBefore "Include ~/.config/ssh/config";
+    extraConfig = lib.mkBefore "Include /home/norpie/.config/ssh/config";
     inherit kexAlgorithms;
     hostKeyAlgorithms = ["^ssh-mldsa44-ed25519"];
   };
