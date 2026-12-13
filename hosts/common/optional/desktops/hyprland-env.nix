@@ -77,6 +77,16 @@
         fi
         exec tmux -D
       '';
+      # A server started with -D runs tmux.conf's `run -b` commands (TPM) only
+      # once a client talks to it, and continuum only auto-restores if it loads
+      # within 10s of server start. Poke it with a command that cannot start a
+      # server of its own.
+      ExecStartPost = pkgs.writeShellScript "tmux-server-poke" ''
+        for _ in $(seq 100); do
+          tmux show-options -g exit-empty >/dev/null 2>&1 && exit 0
+          sleep 0.1
+        done
+      '';
       # tmux.conf uses $TERM when setting default-terminal.
       Environment = "TERM=alacritty";
       Restart = "always";
