@@ -62,7 +62,6 @@
     # Claude usage monitor and waybar module
     claude-stuff = {
       url = "github:norpie/claude-stuff";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Overlays
