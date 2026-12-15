@@ -159,7 +159,8 @@
   systemd.services.prowlarr = {
     serviceConfig = {
       DynamicUser = lib.mkForce false;
-      user = "mediamanager";
+      User = "mediamanager";
+      Group = "media";
       ExecStart = lib.mkForce "${lib.getExe pkgs.prowlarr} -nobrowser -data=/mnt/data/data/prowlarr/config";
     };
   };
