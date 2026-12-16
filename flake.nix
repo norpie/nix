@@ -64,6 +64,9 @@
       url = "github:norpie/claude-stuff";
     };
 
+    # Hearth, the roleplay chat server; tested against its own nixpkgs pin
+    hearth.url = "git+file:///home/norpie/repos/hearth";
+
     # Overlays
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";
