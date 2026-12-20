@@ -12,7 +12,5 @@
       };
     };
   };
-  services.blueman.enable = true;
-
   environment.systemPackages = [ pkgs.bluetuith ];
 }
