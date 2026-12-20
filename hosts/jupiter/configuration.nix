@@ -50,6 +50,7 @@
     (configLib.relativeToRoot "hosts/common/optional/claude-usage.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-notify.nix")
     (configLib.relativeToRoot "hosts/common/optional/claude-hub.nix")
+    (configLib.relativeToRoot "hosts/common/optional/media.nix")
 
     # Load miscellaneous configurations.
     (configLib.relativeToRoot "hosts/common/optional/virtualization.nix")

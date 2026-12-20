@@ -67,6 +67,13 @@
     # Hearth, the roleplay chat server; tested against its own nixpkgs pin
     hearth.url = "git+file:///home/norpie/repos/hearth";
 
+    # media, the household media server; run as a Home Manager user service
+    media = {
+      url = "git+file:///home/norpie/repos/media";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # Overlays
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";

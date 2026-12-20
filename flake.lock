@@ -35,9 +35,7 @@
     },
     "claude-stuff": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay"
       },
       "locked": {
@@ -223,6 +221,25 @@
         "type": "github"
       }
     },
+    "hearth": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2",
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1797701866,
+        "narHash": "sha256-Q6CekmVh6Ep+ae2dBiVHCq0AjGZ/u33i1Nkr/bg/kj0=",
+        "ref": "refs/heads/main",
+        "rev": "dcc70cc11fcceb98522fd9d7891d8dbd6f811316",
+        "revCount": 1319,
+        "type": "git",
+        "url": "file:///home/norpie/repos/hearth"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/norpie/repos/hearth"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -314,7 +331,7 @@
         "hyprutils": "hyprutils",
         "hyprwayland-scanner": "hyprwayland-scanner",
         "hyprwire": "hyprwire",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_3",
         "pre-commit-hooks": "pre-commit-hooks",
         "systems": "systems_3",
         "xdph": "xdph"
@@ -662,6 +679,58 @@
         "type": "github"
       }
     },
+    "ky-components-dist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797097903,
+        "narHash": "sha256-F1wTquGZXYBIQyZum2XoweEmAL8rr1J5xeMs7TRbMgw=",
+        "path": "/home/norpie/repos/ky-components/dist",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/norpie/repos/ky-components/dist",
+        "type": "path"
+      }
+    },
+    "ky-components-manifest": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796911727,
+        "narHash": "sha256-QzQqN9wkmLqqaS3QAiVqCqWW98OZCs+PdMGfqUEbQ0g=",
+        "path": "/home/norpie/repos/ky-components/package.json",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/norpie/repos/ky-components/package.json",
+        "type": "path"
+      }
+    },
+    "media": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "ky-components-dist": "ky-components-dist",
+        "ky-components-manifest": "ky-components-manifest",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_3"
+      },
+      "locked": {
+        "lastModified": 1797806922,
+        "narHash": "sha256-HuDHA3qJ+oZ8aYRmjeecNjmR13Pw2pDuEdqGn2WJros=",
+        "ref": "refs/heads/main",
+        "rev": "69a05e3be87017ef71b9d10b2ace9dbce7695e3b",
+        "revCount": 1361,
+        "type": "git",
+        "url": "file:///home/norpie/repos/media"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/norpie/repos/media"
+      }
+    },
     "neovim-nightly-overlay": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -724,6 +793,38 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
@@ -738,7 +839,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1796255537,
         "narHash": "sha256-diLGbRJCUNGQ4jhwOuwGy/pFZoxeAleOtjn9Kr3LL0M=",
@@ -782,13 +883,15 @@
         "dmenu": "dmenu",
         "dwm": "dwm",
         "hardware": "hardware",
+        "hearth": "hearth",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "hyprland-plugins": "hyprland-plugins",
         "hyprsplit": "hyprsplit",
+        "media": "media",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_4",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "st": "st"
@@ -807,6 +910,48 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "2218bb2a9ebb59adb5280d7be8e67ac792d26a01",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "hearth",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797427257,
+        "narHash": "sha256-aJDw22pKz/G37ccUC6a38gSKImWBa9qIQmrRWjXcmmI=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "5c68049ceaec8a437a9b51c325e2f6fd40dedd94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_3": {
+      "inputs": {
+        "nixpkgs": [
+          "media",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797176844,
+        "narHash": "sha256-1UCh4V8vr2l/OrYeVgwVdDHORYG0XsY0PHi1rqJRqpg=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "620b6d10bec8609fc1978eeab96076a56cbf8221",
         "type": "github"
       },
       "original": {
