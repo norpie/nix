@@ -39,9 +39,6 @@
     (configLib.relativeToRoot "hosts/common/optional/latex.nix")
     (configLib.relativeToRoot "hosts/common/optional/viture.nix")
 
-    # Load optional apps
-    (configLib.relativeToRoot "hosts/common/optional/apps/gaming.nix")
-
     # Load user configurations.
     (configLib.relativeToRoot "hosts/common/users/norpie.nix")
 
@@ -128,6 +125,8 @@
 
   environment.systemPackages = with pkgs; [
     intel-gpu-tools
+
+    prismlauncher
   ];
 
   hardware.graphics = {
@@ -150,6 +149,9 @@
   };
 
   services.fwupd.enable = true;
+  # Hourly metadata refresh is overkill on a laptop; every 6h is plenty.
+  # The empty entry resets the package unit's OnCalendar before appending.
+  systemd.timers.fwupd-refresh.timerConfig.OnCalendar = [ "" "*-*-* 0/6:00:00" ];
 
     services.tailscale = {
        useRoutingFeatures = lib.mkForce "client";
@@ -180,6 +182,11 @@
       RestartSec = "5s";
     };
   };
+
+  # The hyprland wayland-session profile (graphical-desktop) enables
+  # speech-dispatcher by default; nothing on this host uses TTS, and the daemon
+  # stays resident with all its output modules loaded once anything touches it.
+  services.speechd.enable = false;
 
   programs.kdeconnect.enable = true;
 }

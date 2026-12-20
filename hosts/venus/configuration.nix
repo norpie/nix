@@ -34,9 +34,6 @@
     # (configLib.relativeToRoot "hosts/common/optional/desktops/dwm-env.nix")
     (configLib.relativeToRoot "hosts/common/optional/latex.nix")
 
-    # Load optional apps
-    (configLib.relativeToRoot "hosts/common/optional/apps/gaming.nix")
-
     # Load user configurations.
     (configLib.relativeToRoot "hosts/common/users/norpie.nix")
 
@@ -124,4 +121,8 @@
   };
 
   programs.kdeconnect.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    prismlauncher
+  ];
 }
