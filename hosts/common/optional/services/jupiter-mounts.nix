@@ -5,9 +5,9 @@
 #   1. jupiter's LAN address, when port 445 answers there
 #   2. jupiter's tailscale address, when that answers instead
 #   3. nothing: the shares are lazily unmounted
-# It re-checks every `interval` seconds and immediately on NetworkManager
-# events (connect/disconnect/resume), so nothing is decided only at boot and
-# boot never waits for the network.
+# It re-checks every `interval` seconds (`unreachableInterval` when jupiter is
+# gone) and immediately on NetworkManager events (connect/disconnect/resume),
+# so nothing is decided only at boot and boot never waits for the network.
 #
 # Credentials are NOT in the repo. Create them once, as root:
 #   install -m 600 /dev/stdin /var/lib/jupiter-mounts/credentials <<EOF
@@ -20,6 +20,7 @@
   shares = ["data" "media" "repos"];
   mountRoot = "/mnt";
   interval = 15;
+  unreachableInterval = 60;
   credentials = "/var/lib/jupiter-mounts/credentials";
   options = builtins.concatStringsSep "," [
     "credentials=${credentials}"
@@ -108,7 +109,14 @@
 
       while true; do
         reconcile
-        sleep ${toString interval} &
+        # Back off when jupiter is unreachable so an absent server doesn't cost
+        # two TCP probes every 15s forever; NetworkManager events still nudge
+        # immediately.
+        if [[ "$last_route" == "unset" ]]; then
+          sleep ${toString unreachableInterval} &
+        else
+          sleep ${toString interval} &
+        fi
         wait $! || true
         kill $! 2>/dev/null || true
       done
