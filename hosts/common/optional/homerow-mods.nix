@@ -17,9 +17,12 @@ in {
   services.kanata = {
     enable = true;
     keyboards.internal = {
+      # Lets the Waybar module (~/.local/bin/st-homerow) follow layer changes.
+      port = 7070;
       # Only the built-in keyboard: the Corne already does this in firmware.
       devices = ["/dev/input/by-path/platform-i8042-serio-0-event-kbd"];
-      extraDefCfg = "process-unmapped-keys yes";
+      # defchordsv2 refuses to load without concurrent-tap-hold.
+      extraDefCfg = "process-unmapped-keys yes concurrent-tap-hold yes";
       # ZMK equivalents: tapping-term-ms 280, require-prior-idle-ms 150,
       # quick-tap-ms 175, balanced + hold-trigger-on-release with the opposite
       # hand and thumbs as trigger positions. Keys outside defhands (space,
@@ -31,10 +34,16 @@ in {
 
         (defalias
           ${lib.concatStringsSep "\n  " (lib.mapAttrsToList hrm mods)}
-          osft (one-shot 5000 lsft))
+          osft (one-shot 5000 lsft)
+          hrm-toggle (switch
+            ((layer base)) (layer-switch plain) break
+            () (layer-switch base) break))
 
-        (defsrc a s d f j k l ; 102d)
-        (deflayer base @a @s @d @f @j @k @l @; @osft)
+        (defchordsv2 (home ins) @hrm-toggle 80 all-released ())
+
+        (defsrc a s d f j k l ; 102d home ins)
+        (deflayer base @a @s @d @f @j @k @l @; @osft home ins)
+        (deflayer plain a s d f j k l ; @osft home ins)
       '';
     };
   };
