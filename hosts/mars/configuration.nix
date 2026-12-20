@@ -19,7 +19,6 @@
 
     # Load services.
     (configLib.relativeToRoot "hosts/common/optional/services/audio.nix")
-    (configLib.relativeToRoot "hosts/common/optional/services/printing.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/ssh.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/tailscale.nix")
     (configLib.relativeToRoot "hosts/common/optional/services/rustdesk.nix")
@@ -73,9 +72,13 @@
       # Selects the CPU driver to be used
       CPU_DRIVER_OPMODE_ON_AC = "active";
       CPU_DRIVER_OPMODE_ON_BAT = "active";
-      # Selects a CPU frequency scaling governor
+      # Selects a CPU frequency scaling governor. "conservative" doesn't exist
+      # under intel_pstate (only performance/powersave do), and TLP only writes
+      # CPU_ENERGY_PERF_POLICY_* when the governor is "powersave" -- with
+      # "conservative" the machine silently ran performance governor + EPP on
+      # battery.
       CPU_SCALING_GOVERNOR_ON_AC = "performance";
-      CPU_SCALING_GOVERNOR_ON_BAT = "conservative";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
       # Set CPU energy/performance policy
       CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
       CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
@@ -91,8 +94,20 @@
       CPU_HWP_DYN_BOOST_ON_AC = 1;
       CPU_HWP_DYN_BOOST_ON_BAT = 0;
       USB_EXCLUDE_PHONE = 1;
+      # The Fibocom L830-EB WWAN modem idles at a steady ~0.5-1 W and is rarely
+      # used: keep it off at boot and on battery, re-enable on AC.
+      DEVICES_TO_DISABLE_ON_STARTUP = "wwan";
+      DEVICES_TO_DISABLE_ON_BAT = "wwan";
+      DEVICES_TO_ENABLE_ON_AC = "wwan";
     };
   };
+
+  # Syncthing isn't needed on battery; stop it there and resume on AC. TLP's
+  # udev rule (85-tlp.rules) handles the power profile on the same events.
+  services.udev.extraRules = lib.mkAfter ''
+    SUBSYSTEM=="power_supply", KERNEL=="AC", ACTION=="change", ENV{POWER_SUPPLY_ONLINE}=="0", RUN+="${pkgs.systemd}/bin/systemctl stop syncthing.service"
+    SUBSYSTEM=="power_supply", KERNEL=="AC", ACTION=="change", ENV{POWER_SUPPLY_ONLINE}=="1", RUN+="${pkgs.systemd}/bin/systemctl start syncthing.service"
+  '';
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";
@@ -100,6 +115,8 @@
   };
 
   systemd.services.docker.wantedBy = lib.mkForce [ ];
+
+  # No printer on this host: CUPS (and cups-browsed) stay off entirely.
 
   # Don't hold boot for network-online.target; nothing on this laptop needs
   # the network before login (jupiter shares are mounted dynamically).
