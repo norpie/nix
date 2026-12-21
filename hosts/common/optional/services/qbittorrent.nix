@@ -14,7 +14,13 @@ in {
     ];
   };
 
-  systemd.services.qbittorrent.serviceConfig.ProtectHome = lib.mkForce "no";
+  systemd.services.qbittorrent.serviceConfig = {
+    ProtectHome = lib.mkForce "no";
+    # Qt only discards a stale lockfile if it can read /proc/<pid> of the old
+    # holder. With "invisible" the service exits silently after an unclean
+    # shutdown.
+    ProtectProc = lib.mkForce "default";
+  };
 
   # Reuse the Tailscale certificate renewed by vaultwarden.nix. Keep TLS at
   # nginx so the qBittorrent service does not need access to the private key.
