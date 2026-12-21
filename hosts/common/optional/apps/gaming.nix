@@ -10,6 +10,10 @@
       sunshine_name = "jupiter";
       capture = "wlr";
       encoder = "software";
+      # Tailscale's 100.64.0.0/10 range doesn't count as "lan" to Sunshine, so the web UI and PIN pairing
+      # would be refused from the tailnet with the defaults.
+      origin_web_ui_allowed = "wan";
+      origin_pin_allowed = "wan";
     };
   };
   hardware.xpadneo.enable = true;
