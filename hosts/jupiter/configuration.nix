@@ -79,7 +79,13 @@
   };
 
   # tandem gives the GPU its title memory through udmabuf, which allows 64 MiB per buffer by default.
-  boot.kernelParams = [ "udmabuf.size_limit_mb=16384" "amdgpu.vm_update_mode=3" ];
+  # The root WD SN770 dropped off the bus (CSTS=0xffffffff, D3cold -> D0 failed) and panicked the box; these keep it out of low-power states.
+  boot.kernelParams = [
+    "udmabuf.size_limit_mb=16384"
+    "amdgpu.vm_update_mode=3"
+    "nvme_core.default_ps_max_latency_us=0"
+    "pcie_aspm=off"
+  ];
   # Wine uses /dev/ntsync for the title's waits and events when it exists; without it each is a wineserver call.
   boot.kernelModules = [ "ntsync" ];
 
@@ -93,6 +99,8 @@
       size = 16 * 1024; # MiB
     }
   ];
+
+  services.fwupd.enable = true;
 
   environment.systemPackages = with pkgs; [
     javaPackages.compiler.temurin-bin.jre-25
