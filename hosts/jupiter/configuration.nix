@@ -153,4 +153,53 @@
       User = "mediamanager";
     };
   };
+
+  # Remove /tmp entries nothing has touched in over a day. Dotted entries
+  # (X11/wayland sockets, systemd-private-*) are left alone.
+  systemd.timers."tmp-clean" = {
+    description = "Clean stale /tmp entries";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "daily";
+      Persistent = true;
+      Unit = "tmp-clean.service";
+    };
+  };
+
+  systemd.services."tmp-clean" = {
+    description = "Clean stale /tmp entries";
+    script = ''
+        set -eu
+        find /tmp -mindepth 1 -maxdepth 1 -not -name '.*' | while read -r entry; do
+          if [ -z "$(find "$entry" -maxdepth 3 -newermt '-24 hours' -print -quit 2>/dev/null)" ]; then
+            rm -rf -- "$entry"
+          fi
+        done
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+    };
+  };
+
+  # Cap the journal; it had grown to 4G.
+  systemd.timers."journal-vacuum" = {
+    description = "Vacuum the systemd journal to 500M";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "weekly";
+      Persistent = true;
+      Unit = "journal-vacuum.service";
+    };
+  };
+
+  systemd.services."journal-vacuum" = {
+    description = "Vacuum the systemd journal to 500M";
+    script = ''
+        set -eu
+        ${pkgs.systemd}/bin/journalctl --vacuum-size=500M
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+    };
+  };
 }
