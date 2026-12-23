@@ -11,12 +11,13 @@
   cleanScript = pkgs.writeShellScript "cache-clean" ''
     ${builtins.concatStringsSep "\n" (map (d: ''
       dir="${config.home.homeDirectory}/${d}"
-      [ -d "$dir" ] || exit 0
       # Top-level entries idle for over a week go entirely; older files left
       # inside kept directories are removed, then emptied directories pruned.
-      find "$dir" -mindepth 1 -maxdepth 1 -mtime +7 -exec rm -rf {} +
-      find "$dir" -mindepth 1 -type f -mtime +7 -delete
-      find "$dir" -mindepth 1 -depth -type d -empty -delete
+      if [ -d "$dir" ]; then
+        find "$dir" -mindepth 1 -maxdepth 1 -mtime +7 -exec rm -rf {} +
+        find "$dir" -mindepth 1 -type f -mtime +7 -delete
+        find "$dir" -mindepth 1 -depth -type d -empty -delete
+      fi
     '') cacheDirs)}
   '';
 in {
