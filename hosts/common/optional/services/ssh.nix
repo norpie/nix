@@ -29,8 +29,10 @@ in {
     startAgent = true;
     # Each user's client config lives in ~/.config/ssh instead of ~/.ssh. It
     # must come first: ssh keeps the first value it sees for each option, and
-    # a later Host block would scope the Include to that host only.
-    extraConfig = lib.mkBefore "Include /home/norpie/.config/ssh/config";
+    # a later Host block would scope the Include to that host only. ssh exits if
+    # an included file belongs to another user, even inside a non-matching
+    # Match block, so the path has to depend on who runs it.
+    extraConfig = lib.mkBefore "Include /home/%u/.config/ssh/config";
     inherit kexAlgorithms;
     hostKeyAlgorithms = ["^ssh-mldsa44-ed25519"];
   };
