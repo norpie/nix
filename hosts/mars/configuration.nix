@@ -52,6 +52,9 @@
 
   viture.connector = "DP-1";
 
+  # The orchestrator here messages jupiter's through the hubs; the pairing is `claude-hub peer add`.
+  home-manager.users.norpie.services.claude-hub.peers = ["jupiter"];
+
   # Boot configuration
   boot.kernelModules = ["uinput"];
   boot.loader.grub.theme = pkgs.lenovo-thinkpad-grub-theme.override {
