@@ -39,11 +39,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798039482,
-        "narHash": "sha256-uw5lfX7DK6ItZETuPlR9TB/VwP1T7sciEvrCZrQvyQg=",
+        "lastModified": 1798093572,
+        "narHash": "sha256-3JLGw18ehgCWpu/Z8Aj4qWC+cewK9rlyztvjqRjeJe0=",
         "owner": "norpie",
         "repo": "claude-stuff",
-        "rev": "57b8525e940f69229370c245d114a3f584cc1f08",
+        "rev": "35860de81c7596e1e34fb3425006b4f3b8fd2e86",
         "type": "github"
       },
       "original": {
@@ -227,11 +227,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797983778,
-        "narHash": "sha256-7RkN849myzuBA/YL2Fnpdxrq4Tp6DrpR07UsyOpqeeA=",
+        "lastModified": 1798083750,
+        "narHash": "sha256-Mq8U7UaMz1aQHwjgwFEo008O+urpRCjHf2sUvJcXZZg=",
         "ref": "refs/heads/main",
-        "rev": "efe5ab2a67d41264d20342af78518671dd91853d",
-        "revCount": 1322,
+        "rev": "6c2fd26a8981e5e369780c3147c6476c5fe1f408",
+        "revCount": 1413,
         "type": "git",
         "url": "file:///home/norpie/repos/hearth"
       },
@@ -247,11 +247,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797947730,
-        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
+        "lastModified": 1798081427,
+        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
+        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
         "type": "github"
       },
       "original": {
@@ -337,11 +337,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1797973850,
-        "narHash": "sha256-ThKjoLLr3E7IbYGyKkozuo7kNxYy/gy28Mc1DKt/7so=",
+        "lastModified": 1798051110,
+        "narHash": "sha256-mTpeAZkJKQvccCAInc6w6Yq0A8yG8e3Dc7/weXNfYn0=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "34a022239b08a9b62b02cf1edba0ade660db2e10",
+        "rev": "350939a4466d684e1f437ecd3e18691e34b5bfb5",
         "type": "github"
       },
       "original": {
@@ -416,11 +416,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797707260,
-        "narHash": "sha256-ehi8A4iDuxBJs3G8zwIRvY9o/jE2Gr4xT2SD0bMZoPk=",
+        "lastModified": 1798049532,
+        "narHash": "sha256-b/HhfOvO34osBb7R51bHJ9y/+YeLLVG2q4CiVHObHJI=",
         "owner": "hyprwm",
         "repo": "hyprland-plugins",
-        "rev": "530e56f22efdf6aecb71693af49d250524a8cdf3",
+        "rev": "dcef5405db909e1b4a24849418b3593b86197f53",
         "type": "github"
       },
       "original": {
@@ -718,11 +718,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1797983275,
-        "narHash": "sha256-YkLpkGqufFiFRTS6c6ToGdXIDgYLxTaea3QzxOyrMw0=",
+        "lastModified": 1798092706,
+        "narHash": "sha256-/yKEebbngj7K6BbsJX/Xzd5A8vYbgKmDjd92vtAXm80=",
         "ref": "refs/heads/main",
-        "rev": "cda92f883f48c17852636cd0ec5ec50a4d3ee6b8",
-        "revCount": 1374,
+        "rev": "31f326617f5a02a047d9c44a1219ddf3d5318a49",
+        "revCount": 1755,
         "type": "git",
         "url": "file:///home/norpie/repos/media"
       },
@@ -740,11 +740,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797984179,
-        "narHash": "sha256-6BCLJzitF6expPUlMe0UravdBHb8UebIaPMizP4WrRk=",
+        "lastModified": 1798070563,
+        "narHash": "sha256-53qaHoT414UpH2zHrk7drqCHxqudLoa7B/7VqrUrY1Y=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "0aa96bca6a5547048b2cb43c9320054fc5fbca19",
+        "rev": "e83f72fec2f773c961eb2026c860d5014a72f0ba",
         "type": "github"
       },
       "original": {
@@ -756,11 +756,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797943592,
-        "narHash": "sha256-XOY8oHJtXdK3dB0gQJQMf57mYt8qYt0pZLNatC/VfQo=",
+        "lastModified": 1798038226,
+        "narHash": "sha256-HUSIhChC+to02bpvQsA71iPXSDz20cw9uPEgExH6fxg=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "d30edbe81ca299ca2c47f85ef86b1b53ca220b30",
+        "rev": "a6fac94765ed5fa6b8aa4a59a6e75dae969abd0a",
         "type": "github"
       },
       "original": {
