@@ -20,7 +20,7 @@ in {
 
   # Configure SSH for root to connect to build machines
   programs.ssh.extraConfig = ''
-    Host jupiter.local jupiter.vpn
+    Match host jupiter.local,jupiter.vpn localuser root
         User nixremote
         IdentityFile /root/.ssh/nixremote
         StrictHostKeyChecking accept-new
