@@ -30,6 +30,11 @@ in {
         profiles = {
           qwen.model = "${models}/full/UD-IQ4_XS/Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00001-of-00002.gguf";
           anti-slop.model = "${models}/full/UD-IQ4_XS-antislop/Qwen4-35B-A3B-abliterated-antislop-UD-IQ4_XS-00001-of-00002.gguf";
+          # Text only: the engine ignores the shared mmproj, drafting and sparse decoding settings for it.
+          gemma = {
+            model = "${models}/full/gemma-4-26B-A4B-qat-heretic-v2/gemma-4-26B-A4B-it-qat-q4_0-uncensored-heretic-v2-Q4_0.gguf";
+            top-k = 64;
+          };
         };
       };
     };
