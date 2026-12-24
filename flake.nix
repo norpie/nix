@@ -80,6 +80,9 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # The Qwen4 inference engine; run as a Home Manager user service. It pins its own nixpkgs for ROCm.
+    inference.url = "git+file:///home/norpie/repos/inference";
+
     # Overlays
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";
