@@ -155,8 +155,9 @@
   };
 
   # Remove /tmp entries nothing has touched in over a day. Dotted entries
-  # (X11/wayland sockets, systemd-private-*) and anything containing a socket
-  # or fifo (tmux servers, long-running daemons) are left alone.
+  # (X11/wayland sockets), the private /tmp of running services
+  # (systemd-private-*) and anything containing a socket or fifo (tmux servers,
+  # long-running daemons) are left alone.
   systemd.timers."tmp-clean" = {
     description = "Clean stale /tmp entries";
     wantedBy = [ "timers.target" ];
@@ -171,7 +172,7 @@
     description = "Clean stale /tmp entries";
     script = ''
         set -eu
-        find /tmp -mindepth 1 -maxdepth 1 -not -name '.*' | while read -r entry; do
+        find /tmp -mindepth 1 -maxdepth 1 -not -name '.*' -not -name 'systemd-private-*' | while read -r entry; do
           if [ -n "$(find "$entry" -maxdepth 4 \( -type s -o -type p \) -print -quit 2>/dev/null)" ]; then
             continue
           fi
