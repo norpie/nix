@@ -704,11 +704,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798103275,
-        "narHash": "sha256-l2n3u+1kUnQPZ+bhCbzcKMDm03rYnHX6McHtdKKuGOM=",
+        "lastModified": 1798110267,
+        "narHash": "sha256-rafL5BAHZvWpBZGd9V15eq1f7hjS9mAjrFC/kJEgYTk=",
         "ref": "refs/heads/main",
-        "rev": "85d2d8b4f849e67499d3e5596edd8da582b129c7",
-        "revCount": 1252,
+        "rev": "5ef5021bb595f01907f42e27021892ceb2d4b825",
+        "revCount": 1316,
         "type": "git",
         "url": "file:///home/norpie/repos/inference"
       },
