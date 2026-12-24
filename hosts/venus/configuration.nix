@@ -124,5 +124,6 @@
 
   environment.systemPackages = with pkgs; [
     prismlauncher
+    horizon-launcher
   ];
 }

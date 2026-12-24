@@ -49,6 +49,7 @@
     protonup-ng
     protontricks
     prismlauncher
+    horizon-launcher
     sgdboop
     steamcmd
     winetricks

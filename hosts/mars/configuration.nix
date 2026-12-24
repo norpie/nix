@@ -130,6 +130,7 @@
     intel-gpu-tools
 
     prismlauncher
+    horizon-launcher
   ];
 
   hardware.graphics = {

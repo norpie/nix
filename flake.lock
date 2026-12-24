@@ -260,6 +260,26 @@
         "type": "github"
       }
     },
+    "horizon": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798102844,
+        "narHash": "sha256-BRWC5gYq1uQiSutGAzAJsJb3W6TpfgpK28IYaaQ1PnU=",
+        "owner": "horizon-rust",
+        "repo": "horizon",
+        "rev": "23f0a20629692a6792e9888ddd54365dddf8aead",
+        "type": "github"
+      },
+      "original": {
+        "owner": "horizon-rust",
+        "repo": "horizon",
+        "type": "github"
+      }
+    },
     "hyprcursor": {
       "inputs": {
         "hyprlang": [
@@ -885,6 +905,7 @@
         "hardware": "hardware",
         "hearth": "hearth",
         "home-manager": "home-manager",
+        "horizon": "horizon",
         "hyprland": "hyprland",
         "hyprland-plugins": "hyprland-plugins",
         "hyprsplit": "hyprsplit",

@@ -34,6 +34,7 @@
   # Allow unfree packages
   nixpkgs = {
     overlays = [
+      inputs.horizon.overlays.default
       # inputs.neovim-nightly-overlay.overlays.default
             # inputs.hipfire.overlays.default
     ];

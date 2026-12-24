@@ -2,6 +2,12 @@
   description = "Norpie's NixOS configuration";
 
   inputs = {
+    horizon = {
+      url = "github:horizon-rust/horizon";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+
     # Nixpkgs
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-23.11";
 
