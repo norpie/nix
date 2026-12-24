@@ -39,11 +39,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798093572,
-        "narHash": "sha256-3JLGw18ehgCWpu/Z8Aj4qWC+cewK9rlyztvjqRjeJe0=",
+        "lastModified": 1798122534,
+        "narHash": "sha256-2enYd3cATGO8TEvMgNWY/p6ZcaAbQ1Bw4JAwEFVgHRk=",
         "owner": "norpie",
         "repo": "claude-stuff",
-        "rev": "35860de81c7596e1e34fb3425006b4f3b8fd2e86",
+        "rev": "a5bc4888dbc2cf629908d4799c95b282ac571e8f",
         "type": "github"
       },
       "original": {
@@ -227,11 +227,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798083750,
-        "narHash": "sha256-Mq8U7UaMz1aQHwjgwFEo008O+urpRCjHf2sUvJcXZZg=",
+        "lastModified": 1798119354,
+        "narHash": "sha256-ljjh9LKSTOaubtYDpgTPuQeLafMWeWIUxym72uwq564=",
         "ref": "refs/heads/main",
-        "rev": "6c2fd26a8981e5e369780c3147c6476c5fe1f408",
-        "revCount": 1413,
+        "rev": "6a9a856ce1d8ed2bdb40a0d22736db7dcb50a4b3",
+        "revCount": 1485,
         "type": "git",
         "url": "file:///home/norpie/repos/hearth"
       },
@@ -720,8 +720,8 @@
     "ky-components-dist": {
       "flake": false,
       "locked": {
-        "lastModified": 1797097903,
-        "narHash": "sha256-F1wTquGZXYBIQyZum2XoweEmAL8rr1J5xeMs7TRbMgw=",
+        "lastModified": 1798095732,
+        "narHash": "sha256-xGXj4KXzSlFkYUeNOOzkcuPgRs5bOidyp4QaYCg0Ht4=",
         "path": "/home/norpie/repos/ky-components/dist",
         "type": "path"
       },
@@ -756,11 +756,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1798092706,
-        "narHash": "sha256-/yKEebbngj7K6BbsJX/Xzd5A8vYbgKmDjd92vtAXm80=",
+        "lastModified": 1798119788,
+        "narHash": "sha256-vagG9kYzGIdmZXRq0+wnD+Eie6XB1ij7G7vWDGx5UCw=",
         "ref": "refs/heads/main",
-        "rev": "31f326617f5a02a047d9c44a1219ddf3d5318a49",
-        "revCount": 1755,
+        "rev": "1d1847e8d97718540de6551dac207a451a948a6d",
+        "revCount": 1929,
         "type": "git",
         "url": "file:///home/norpie/repos/media"
       },
